@@ -40,6 +40,13 @@ layout: hextra-home
 
 {{< hextra/feature-grid >}}
   {{< hextra/feature-card
+    title="English Speaking for Techies"
+    subtitle="Beginner to Pro: Foreign client communication (US/Germany), daily standups, fast speech listening tricks, and polite pushback."
+    link="/courses/english-speaking-for-developers"
+    icon="lucide:messages-square"
+    style="background: radial-gradient(ellipse at 50% 80%,rgba(168,85,247,0.12),hsla(0,0%,100%,0));"
+  >}}
+  {{< hextra/feature-card
     title="Claude Code Masterclass"
     subtitle="Zero to Pro: Terminal AI agentic coding, CLAUDE.md memory, custom skills, subagents, and live SaaS project."
     link="/courses/claude-code"

@@ -7,6 +7,12 @@ Explore comprehensive, hands-on courses designed to take you from fundamentals t
 
 {{< cards >}}
   {{< card
+    title="English Speaking for Techies (Beginner to Pro)"
+    subtitle="5 Modules • Foreign client communication (US/Germany), decoding fast accents, 60s standup mastery, polite pushback, war room calls & 100+ phrases cheat sheet."
+    link="/courses/english-speaking-for-developers/"
+    icon="lucide:messages-square"
+  >}}
+  {{< card
     title="Claude Code: Master Course (Zero to Pro)"
     subtitle="7 Modules • Complete practical guide to terminal-based agentic coding, context management, memory (CLAUDE.md), custom skills, MCP integration & SaaS projects."
     link="/courses/claude-code/"
