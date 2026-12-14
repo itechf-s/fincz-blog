@@ -14,6 +14,7 @@ sitemap:
   disable: true
 aliases:
   - "/house-construction-guide-and-staircase-plan/"
+  - "/notes/house-construction-guide-and-staircase-plan/"
 ---
 
 यह नोट इसलिए तैयार किया है ताकि ठेकेदार या मिस्त्री कोई भी जरूरी काम जल्दबाजी में न छोड़ें और घर मजबूत व सुरक्षित बने।
@@ -30,6 +31,210 @@ aliases:
 | **उत्तर (North - आगे/Front)** | **32'-6" (32 फीट 6 इंच)** | रास्ता / मुख्य फ्रंट |
 | **पूर्व (East - दायां)** | **35'-3" (35 फीट 3 इंच)** | खाली प्लॉट |
 | **पश्चिम (West - बायां)** | **32'-0" (32 फीट)** | साइड की गली |
+
+---
+
+## 🏠 3D घर का नक्शा (Floor-by-Floor Visual Guide)
+
+ठेकेदार और मिस्त्री को काम आसानी से समझाने के लिए नीचे **Ground Floor, 1st Floor और 2nd Floor (छत)** के 3D मॉडल दिए गए हैं। स्लाइड को आगे-पीछे करके हर हिस्से की बनावट देख सकते हैं:
+
+<div id="home-3d-carousel" class="home-carousel-wrap">
+  <div class="home-carousel-stage">
+    <button type="button" class="home-carousel-btn home-carousel-prev" aria-label="पिछली फोटो" onclick="moveHomeSlide(-1)">&#10094;</button>
+    <div class="home-carousel-slides">
+      <figure class="home-carousel-slide is-active">
+        <img src="/images/2026/12/GFHome.png" alt="Ground Floor Front View" loading="lazy" />
+        <figcaption><strong>1/9 — ग्राउंड फ्लोर (सामने से):</strong> दाईं तरफ मेन गेट व कार पार्किंग, बाईं तरफ छोटा गार्डन/सिटिंग एरिया, बीच में मुख्य पिलर, पीछे 1 बेडरूम-बाथरूम और कोने में यू-शेप सीढ़ी।</figcaption>
+      </figure>
+      <figure class="home-carousel-slide">
+        <img src="/images/2026/12/GFHome2.png" alt="Ground Floor Top View" loading="lazy" />
+        <figcaption><strong>2/9 — ग्राउंड फ्लोर (पीछे से ऊपर का व्यू):</strong> पीछे वाले बेडरूम, कॉमन बाथरूम, बीच के पिलर और सीढ़ी की सही लोकेशन और पार्किंग स्पेस की पूरी समझ।</figcaption>
+      </figure>
+      <figure class="home-carousel-slide">
+        <img src="/images/2026/12/GFHome3.png" alt="Ground Floor Side Isometric View" loading="lazy" />
+        <figcaption><strong>3/9 — ग्राउंड फ्लोर (साइड एंगल):</strong> साइड वाली गली की तरफ से दरवाज़ा व खिड़कियां, पार्किंग और सीढ़ी के नीचे की जगह का ले-आउट।</figcaption>
+      </figure>
+      <figure class="home-carousel-slide">
+        <img src="/images/2026/12/1stFloorHome.png" alt="First Floor Front View" loading="lazy" />
+        <figcaption><strong>4/9 — फर्स्ट फ्लोर (सामने से):</strong> आगे और साइड में L-शेप बालकनी (काली रेलिंग के साथ), सामने वाले दो कमरे ग्लास/वुडन पार्टिशन के साथ और बाईं बालकनी में वॉशबेसिन।</figcaption>
+      </figure>
+      <figure class="home-carousel-slide">
+        <img src="/images/2026/12/1stFloorHome2.png" alt="First Floor Top Plan View" loading="lazy" />
+        <figcaption><strong>5/9 — फर्स्ट फ्लोर (ऊपर से पूरा नक्शा):</strong> आगे के 2 बेडरूम, बीच में हॉल, पीछे दाईं तरफ L-शेप किचन, और बाईं तरफ सीढ़ी के बगल में बाथरूम।</figcaption>
+      </figure>
+      <figure class="home-carousel-slide">
+        <img src="/images/2026/12/1stFloorHome3.png" alt="First Floor Side Isometric View" loading="lazy" />
+        <figcaption><strong>6/9 — फर्स्ट फ्लोर (साइड एंगल):</strong> L-शेप बालकनी का घुमाव, किचन काउंटर, साइड गली की खिड़की-दरवाज़ा और सीढ़ी का जुड़ाव।</figcaption>
+      </figure>
+      <figure class="home-carousel-slide">
+        <img src="/images/2026/12/1stFloorHome4.png" alt="First Floor Back-to-Front View" loading="lazy" />
+        <figcaption><strong>7/9 — फर्स्ट फ्लोर (पीछे से आगे का व्यू):</strong> सीढ़ी से ऊपर आने पर हॉल, किचन और बाथरूम का रास्ता, और सामने दोनों कमरों के दरवाज़े।</figcaption>
+      </figure>
+      <figure class="home-carousel-slide">
+        <img src="/images/2026/12/2ndFloorHome.png" alt="Second Floor Terrace Front View" loading="lazy" />
+        <figcaption><strong>8/9 — सेकंड फ्लोर / छत (सामने से):</strong> छत की चारों तरफ की पैरापेट दीवार (बाउंड्री), और पीछे बाईं तरफ सीढ़ी (ममटी) का खुला हिस्सा।</figcaption>
+      </figure>
+      <figure class="home-carousel-slide">
+        <img src="/images/2026/12/2ndFloorHome2.png" alt="Second Floor Exterior Side View" loading="lazy" />
+        <figcaption><strong>9/9 — पूरा घर (बाहरी साइड व्यू):</strong> ग्राउंड से छत तक पूरे घर का बाहरी लुक, साइड बालकनी, खिड़कियां और छत की बाउंड्री।</figcaption>
+      </figure>
+    </div>
+    <button type="button" class="home-carousel-btn home-carousel-next" aria-label="अगली फोटो" onclick="moveHomeSlide(1)">&#10095;</button>
+  </div>
+  <div class="home-carousel-dots" id="home-carousel-dots"></div>
+</div>
+
+<style>
+  .home-carousel-wrap {
+    margin: 1.25rem 0 1.75rem;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(128, 128, 128, 0.04);
+  }
+  .home-carousel-stage {
+    position: relative;
+    width: 100%;
+  }
+  .home-carousel-slide {
+    display: none;
+    margin: 0;
+  }
+  .home-carousel-slide.is-active {
+    display: block;
+  }
+  .home-carousel-slide img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+    background: #efefef;
+    display: block;
+    margin: 0 auto;
+  }
+  .home-carousel-slide figcaption {
+    padding: 0.9rem 1.1rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+  }
+  .home-carousel-btn {
+    position: absolute;
+    top: 42%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.62);
+    color: #fff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+  }
+  .home-carousel-btn:hover {
+    background: rgba(0, 0, 0, 0.85);
+  }
+  .home-carousel-prev { left: 12px; }
+  .home-carousel-next { right: 12px; }
+  .home-carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 0.65rem 1rem 0.9rem;
+    flex-wrap: wrap;
+  }
+  .home-carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    border: none;
+    background: rgba(128, 128, 128, 0.4);
+    cursor: pointer;
+    padding: 0;
+  }
+  .home-carousel-dot.is-active {
+    background: #2563eb;
+    transform: scale(1.2);
+  }
+  .home-pdf-wrap {
+    margin: 1.25rem 0 2rem;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .home-pdf-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.7rem 1rem;
+    background: rgba(128, 128, 128, 0.08);
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    font-size: 0.92rem;
+  }
+  .home-pdf-open {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+</style>
+
+<script>
+  (function () {
+    const slides = document.querySelectorAll('#home-3d-carousel .home-carousel-slide');
+    const dotsWrap = document.getElementById('home-carousel-dots');
+    let current = 0;
+
+    function showSlide(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+      const dots = dotsWrap.querySelectorAll('.home-carousel-dot');
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+    }
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'home-carousel-dot' + (i === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', 'स्लाइड ' + (i + 1));
+      dot.onclick = () => showSlide(i);
+      dotsWrap.appendChild(dot);
+    });
+
+    window.moveHomeSlide = function (step) {
+      showSlide(current + step);
+    };
+  })();
+</script>
+
+### 📄 घर का पूरा प्लान (PDF डॉक्यूमेंट)
+
+नीचे पूरा नक्शा PDF फॉर्मेट में सीधे ब्राउज़र के अंदर दिया गया है (बिना डाउनलोड किए यहीं से ज़ूम करके देख सकते हैं):
+
+<div class="home-pdf-wrap">
+  <div class="home-pdf-bar">
+    <span><strong>OurNewHome.pdf</strong> — पूरा फ्लोर प्लान और डिटेल्स</span>
+    <a class="home-pdf-open" href="/images/2026/12/OurNewHome.pdf" target="_blank" rel="noopener noreferrer">नए टैब में खोलें ↗</a>
+  </div>
+  <iframe
+    src="/images/2026/12/OurNewHome.pdf#view=FitH"
+    title="Our New Home Plan PDF"
+    width="100%"
+    height="680"
+    style="border: none; display: block;">
+    <p>आपका ब्राउज़र इनलाइन PDF नहीं दिखा पा रहा है। <a href="/images/2026/12/OurNewHome.pdf" target="_blank" rel="noopener noreferrer">यहाँ क्लिक करके ब्राउज़र में खोलें</a>।</p>
+  </iframe>
+</div>
 
 ---
 

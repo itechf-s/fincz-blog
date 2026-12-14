@@ -24,7 +24,7 @@ Internal reference notes, domain deep-dives, and project documentation.
   {{< card
     title="आदमपुर (जौनपुर) घर निर्माण: काम की देखरेख और सीढ़ी प्लान"
     subtitle="घर निर्माण के लिए जरूरी निर्देश, ठेकेदार के काम की जांच, और 12 फीट ऊंचाई के लिए आरामदायक यू-शेप सीढ़ी का पूरा नाप-जोख।"
-    link="/notes/house-construction-guide-and-staircase-plan/"
+    link="/notes/house-construction-guide/"
     icon="lucide:home"
   >}}
   {{< card
