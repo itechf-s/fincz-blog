@@ -7,6 +7,12 @@ Explore comprehensive, hands-on courses designed to take you from fundamentals t
 
 {{< cards >}}
   {{< card
+    title="Global Remote Jobs & Foreign Freelancing (Zero to Pro)"
+    subtitle="7 Modules • Safe transition from WFO/Infosys to hometown (Jaunpur), global resume/LinkedIn, top remote job boards & vetted networks, cold outreach, USD rates, 44ADA & GST LUT."
+    link="/courses/remote-jobs-and-freelancing/"
+    icon="lucide:globe"
+  >}}
+  {{< card
     title="English Speaking for Techies (Beginner to Pro)"
     subtitle="5 Modules • Foreign client communication (US/Germany), decoding fast accents, 60s standup mastery, polite pushback, war room calls & 100+ phrases cheat sheet."
     link="/courses/english-speaking-for-developers/"
