@@ -1,0 +1,904 @@
+{{/* Article Audio (Web Speech API) & PDF/Print Utility Bar */}}
+<div
+  class="article-utility-bar"
+  role="region"
+  aria-label="Article Actions: Listen Audio or Save PDF"
+>
+  <div class="fl-aub-top">
+    <div class="fl-aub-left" id="speech-control-container">
+      <button
+        type="button"
+        id="btn-play-speech"
+        class="fl-aub-btn-primary"
+        aria-label="Listen to article audio"
+        title="Listen Audio"
+      >
+        <span id="speech-play-icon" class="fl-aub-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></svg>
+        </span>
+        <span id="speech-text">Listen</span>
+      </button>
+
+      <div class="fl-aub-speed-wrap">
+        <label for="speed-select" class="hx:sr-only">Playback speed</label>
+        <select
+          id="speed-select"
+          class="fl-aub-select"
+          title="Playback Speed"
+        >
+          <option value="0.85">0.85x</option>
+          <option value="1.0" selected>1.0x</option>
+          <option value="1.2">1.2x</option>
+          <option value="1.4">1.4x</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="fl-aub-right">
+      <button
+        type="button"
+        id="btn-print-pdf"
+        class="fl-aub-btn-secondary"
+        aria-label="Save PDF or Print Article"
+        title="Save PDF or Print"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fl-aub-pdf-icon"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M12 17v-6"/><path d="M9.5 14.5l2.5 2.5l2.5 -2.5"/></svg>
+        <span>PDF / Print</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Expanded Player Bar (Visible while playing/paused) -->
+  <div id="speech-player-panel" class="fl-aub-panel fl-aub-hidden">
+    <div class="fl-aub-meta">
+      <div class="fl-aub-status-wrap">
+        <span id="speech-eq" class="fl-aub-eq" aria-hidden="true">
+          <span class="fl-aub-eq-bar fl-aub-eq-1"></span>
+          <span class="fl-aub-eq-bar fl-aub-eq-2"></span>
+          <span class="fl-aub-eq-bar fl-aub-eq-3"></span>
+        </span>
+        <span id="speech-status-label" class="fl-aub-status-label">Playing...</span>
+      </div>
+      <div class="fl-aub-counters">
+        <span id="speech-counter">0 / 0</span>
+        <span>•</span>
+        <span id="speech-eta">~0m left</span>
+      </div>
+    </div>
+
+    <div
+      id="speech-progress-track"
+      class="fl-aub-progress-track"
+      role="slider"
+      aria-label="Audio progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      tabindex="0"
+      title="Click to seek"
+    >
+      <div id="speech-progress-fill" class="fl-aub-progress-fill"></div>
+    </div>
+
+    <div class="fl-aub-controls">
+      <button
+        type="button"
+        id="btn-prev-speech"
+        class="fl-aub-ctrl-btn"
+        aria-label="Previous paragraph"
+        title="Previous"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5v14l-8 -7z"/><path d="M10 5v14l-8 -7z"/></svg>
+      </button>
+
+      <button
+        type="button"
+        id="btn-next-speech"
+        class="fl-aub-ctrl-btn"
+        aria-label="Next paragraph"
+        title="Next"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v14l8 -7z"/><path d="M14 5v14l8 -7z"/></svg>
+      </button>
+
+      <button
+        type="button"
+        id="btn-stop-speech"
+        class="fl-aub-stop-btn"
+        aria-label="Stop audio"
+        title="Stop"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/></svg>
+        <span>Stop</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .article-utility-bar {
+    margin: 1.25rem 0 1.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(229, 231, 235, 0.9);
+    background: linear-gradient(135deg, rgba(249, 250, 251, 0.92) 0%, #ffffff 100%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+  }
+  .dark .article-utility-bar {
+    border-color: rgba(51, 65, 85, 0.8);
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.82) 0%, rgba(15, 23, 42, 0.75) 100%);
+  }
+
+  .fl-aub-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+  }
+  .fl-aub-left,
+  .fl-aub-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .fl-aub-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: rgb(1, 97, 239);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(1, 97, 239, 0.25);
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .fl-aub-btn-primary:hover {
+    background: rgb(1, 80, 200);
+  }
+  .fl-aub-btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .fl-aub-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .fl-aub-select {
+    padding: 0.48rem 0.65rem;
+    border-radius: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #ffffff;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+    cursor: pointer;
+  }
+  .dark .fl-aub-select {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #475569;
+  }
+
+  .fl-aub-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.48rem 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .fl-aub-btn-secondary:hover {
+    background: #f3f4f6;
+  }
+  .dark .fl-aub-btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #475569;
+  }
+  .dark .fl-aub-btn-secondary:hover {
+    background: #334155;
+  }
+
+  .fl-aub-pdf-icon {
+    color: rgb(1, 97, 239);
+  }
+  .dark .fl-aub-pdf-icon {
+    color: #60a5fa;
+  }
+
+  .fl-aub-hidden {
+    display: none !important;
+  }
+
+  .fl-aub-panel {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(229, 231, 235, 0.85);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .dark .fl-aub-panel {
+    border-top-color: rgba(51, 65, 85, 0.8);
+  }
+
+  .fl-aub-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+  }
+  .fl-aub-status-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .fl-aub-status-label {
+    font-weight: 600;
+    color: #374151;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dark .fl-aub-status-label {
+    color: #e2e8f0;
+  }
+  .fl-aub-counters {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+    color: #6b7280;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .dark .fl-aub-counters {
+    color: #94a3b8;
+  }
+
+  .fl-aub-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+    transition: opacity 0.2s ease;
+  }
+  .fl-aub-eq-paused {
+    opacity: 0.3;
+  }
+  .fl-aub-eq-bar {
+    width: 2px;
+    background: rgb(1, 97, 239);
+    border-radius: 9999px;
+  }
+  .dark .fl-aub-eq-bar {
+    background: #60a5fa;
+  }
+  .fl-aub-eq-1 { height: 8px; animation: flAubPulse 0.8s ease-in-out infinite; }
+  .fl-aub-eq-2 { height: 14px; animation: flAubPulse 0.6s ease-in-out infinite 0.2s; }
+  .fl-aub-eq-3 { height: 10px; animation: flAubPulse 0.9s ease-in-out infinite 0.4s; }
+  @keyframes flAubPulse {
+    0%, 100% { transform: scaleY(0.5); opacity: 0.7; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  .fl-aub-progress-track {
+    position: relative;
+    width: 100%;
+    height: 8px;
+    border-radius: 9999px;
+    background: #e5e7eb;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .dark .fl-aub-progress-track {
+    background: #334155;
+  }
+  .fl-aub-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, rgb(1, 97, 239) 0%, rgb(109, 40, 217) 100%);
+    transition: width 0.3s ease;
+  }
+
+  .fl-aub-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-top: 0.15rem;
+  }
+  .fl-aub-ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem;
+    border-radius: 0.5rem;
+    background: #f3f4f6;
+    color: #374151;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .fl-aub-ctrl-btn:hover {
+    background: #e5e7eb;
+  }
+  .dark .fl-aub-ctrl-btn {
+    background: rgba(51, 65, 85, 0.8);
+    color: #e2e8f0;
+  }
+  .dark .fl-aub-ctrl-btn:hover {
+    background: #334155;
+  }
+
+  .fl-aub-stop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .fl-aub-stop-btn:hover {
+    background: #fee2e2;
+  }
+  .dark .fl-aub-stop-btn {
+    background: rgba(127, 29, 29, 0.55);
+    color: #fca5a5;
+  }
+  .dark .fl-aub-stop-btn:hover {
+    background: rgba(127, 29, 29, 0.75);
+  }
+
+  .fl-aub-highlight {
+    background: rgba(1, 97, 239, 0.1) !important;
+    border-radius: 0.5rem;
+    padding: 0.2rem 0.5rem;
+    transition: background-color 0.2s ease;
+  }
+  .dark .fl-aub-highlight {
+    background: rgba(96, 165, 250, 0.18) !important;
+  }
+
+  @media print {
+    .article-utility-bar,
+    .hextra-nav-container,
+    .hextra-sidebar-container,
+    .hextra-toc,
+    footer,
+    .hextra-footer {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const playBtn = document.getElementById('btn-play-speech');
+    const playIconWrap = document.getElementById('speech-play-icon');
+    const stopBtn = document.getElementById('btn-stop-speech');
+    const prevBtn = document.getElementById('btn-prev-speech');
+    const nextBtn = document.getElementById('btn-next-speech');
+    const speechText = document.getElementById('speech-text');
+    const playerPanel = document.getElementById('speech-player-panel');
+    const statusLabel = document.getElementById('speech-status-label');
+    const eqWrap = document.getElementById('speech-eq');
+    const counterEl = document.getElementById('speech-counter');
+    const etaEl = document.getElementById('speech-eta');
+    const progressTrack = document.getElementById('speech-progress-track');
+    const progressFill = document.getElementById('speech-progress-fill');
+    const printBtn = document.getElementById('btn-print-pdf');
+    const speedSelect = document.getElementById('speed-select');
+
+    const ICON_VOLUME =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></svg>';
+    const ICON_PAUSE =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/><path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/></svg>';
+    const ICON_PLAY =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13 -8z"/></svg>';
+
+    // 1. PDF / Print Action
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+    }
+
+    // 2. Audio Web Speech Synthesis
+    if (!('speechSynthesis' in window)) {
+      if (playBtn) playBtn.style.display = 'none';
+      if (speedSelect && speedSelect.parentElement) speedSelect.parentElement.style.display = 'none';
+      return;
+    }
+
+    const synth = window.speechSynthesis;
+    let chunks = []; // { text, el }
+    let currentIndex = 0;
+    let isSpeaking = false;
+    let isPaused = false;
+    let keepAliveTimer = null;
+    let watchdogTimer = null;
+    let lastChunkStartAt = 0;
+    let selectedVoice = null;
+    let currentUtterance = null;
+    let wakeLock = null;
+    let silentAudio = null;
+    let silentAudioUrl = null;
+    let activeHighlightedEl = null;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    // Create tiny 1-second silent WAV Blob URL so mobile browsers keep media session active on screen-off
+    function ensureSilentAudio() {
+      if (silentAudio) return silentAudio;
+      try {
+        const sampleRate = 8000;
+        const numSamples = sampleRate;
+        const buffer = new ArrayBuffer(44 + numSamples);
+        const view = new DataView(buffer);
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + numSamples, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate, true);
+        view.setUint16(32, 1, true);
+        view.setUint16(34, 8, true);
+        writeStr(36, 'data');
+        view.setUint32(40, numSamples, true);
+        for (let i = 0; i < numSamples; i++) view.setUint8(44 + i, 128);
+
+        const blob = new Blob([buffer], { type: 'audio/wav' });
+        silentAudioUrl = URL.createObjectURL(blob);
+        silentAudio = new Audio(silentAudioUrl);
+        silentAudio.loop = true;
+        silentAudio.volume = 0.01;
+        silentAudio.setAttribute('playsinline', '');
+      } catch {
+        silentAudio = null;
+      }
+      return silentAudio;
+    }
+
+    function startBackgroundKeepAliveMedia() {
+      const audio = ensureSilentAudio();
+      if (audio) {
+        audio.play().catch(() => {});
+      }
+      if ('mediaSession' in navigator) {
+        const titleEl = document.querySelector('article h1');
+        const imgEl = document.querySelector('article img');
+        const articleTitle = titleEl ? titleEl.innerText.trim() : document.title;
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: articleTitle,
+            artist: 'Fincz Learn Audio',
+            album: 'Fincz Learn',
+            artwork: imgEl && imgEl.src ? [{ src: imgEl.src, sizes: '512x512' }] : [],
+          });
+          navigator.mediaSession.playbackState = 'playing';
+          navigator.mediaSession.setActionHandler('play', () => resumeSpeech());
+          navigator.mediaSession.setActionHandler('pause', () => pauseSpeech());
+          navigator.mediaSession.setActionHandler('stop', () => stopPlayback());
+          navigator.mediaSession.setActionHandler('previoustrack', () => jumpChunk(-1));
+          navigator.mediaSession.setActionHandler('nexttrack', () => jumpChunk(1));
+        } catch {
+          // Ignore unsupported MediaSession fields
+        }
+      }
+    }
+
+    function pauseBackgroundKeepAliveMedia() {
+      if (silentAudio && !silentAudio.paused) {
+        silentAudio.pause();
+      }
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.playbackState = 'paused';
+        } catch {}
+      }
+    }
+
+    function stopBackgroundKeepAliveMedia() {
+      if (silentAudio) {
+        silentAudio.pause();
+        silentAudio.currentTime = 0;
+      }
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.playbackState = 'none';
+        } catch {}
+      }
+    }
+
+    async function requestWakeLock() {
+      if ('wakeLock' in navigator) {
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+        } catch {
+          wakeLock = null;
+        }
+      }
+    }
+
+    function releaseWakeLock() {
+      if (wakeLock) {
+        wakeLock.release().catch(() => {});
+        wakeLock = null;
+      }
+    }
+
+    function getBestVoice() {
+      const allVoices = synth.getVoices() || [];
+      const contentEl = document.querySelector('article .content') || document.querySelector('article');
+      const hasHindi = contentEl ? /[\u0900-\u097F]/.test(contentEl.innerText || '') : true;
+
+      let selected = null;
+      if (hasHindi) {
+        selected = allVoices.find(
+          (v) =>
+            (v.lang && (v.lang.startsWith('hi') || v.lang.startsWith('ur'))) ||
+            v.name.toLowerCase().includes('hindi')
+        );
+      } else {
+        selected = allVoices.find((v) => v.lang && v.lang.startsWith('en-IN'));
+        if (!selected) {
+          selected = allVoices.find((v) => v.lang && v.lang.startsWith('en'));
+        }
+      }
+      if (!selected && allVoices.length) {
+        selected = allVoices.find((v) => v.default) || allVoices[0];
+      }
+      return selected;
+    }
+
+    function initVoice() {
+      selectedVoice = getBestVoice();
+    }
+
+    initVoice();
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = initVoice;
+    }
+
+    function getSpeed() {
+      return speedSelect ? parseFloat(speedSelect.value) || 1.0 : 1.0;
+    }
+
+    if (speedSelect) {
+      speedSelect.addEventListener('change', function () {
+        updateProgressUI();
+        if (isSpeaking && !isPaused) {
+          synth.cancel();
+          speakNextChunk();
+        }
+      });
+    }
+
+    function cleanSpeechText(text) {
+      if (!text) return '';
+      return text
+        .replace(/https?:\/\/\S+/g, '')
+        .replace(/\[\d+\]/g, '')
+        .replace(/[*#_~`>]+/g, '')
+        .replace(/^\s*[-•]\s*/gm, '')
+        .replace(/([।?!])\s*/g, '$1 ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function getArticleChunks() {
+      const result = [];
+
+      const titleEl = document.querySelector('article h1');
+      if (titleEl && titleEl.innerText) {
+        const cleanTitle = cleanSpeechText(titleEl.innerText);
+        if (cleanTitle) result.push({ text: cleanTitle + '।', el: titleEl });
+      }
+
+      const articleContent = document.querySelector('article .content') || document.querySelector('article .prose');
+      if (articleContent) {
+        const nodes = articleContent.querySelectorAll('p, h2, h3, h4, blockquote, li');
+        nodes.forEach((node) => {
+          if (
+            node.closest('.article-utility-bar') ||
+            node.closest('.featured-image-wrapper') ||
+            node.closest('pre') ||
+            node.closest('.hextra-code-block')
+          ) {
+            return;
+          }
+
+          const raw = node.innerText || '';
+          const cleaned = cleanSpeechText(raw);
+          if (!cleaned || cleaned.length < 2) return;
+
+          const isHeading = /^H[2-4]$/i.test(node.tagName);
+          const finalText = isHeading && !/[।?!.]$/.test(cleaned) ? cleaned + '।' : cleaned;
+
+          if (finalText.length <= 200) {
+            result.push({ text: finalText, el: node });
+          } else {
+            const sentences = finalText.match(/[^।?!.]+[।?!.]*/g) || [finalText];
+            let chunk = '';
+            for (const s of sentences) {
+              const trimmed = s.trim();
+              if (!trimmed) continue;
+              if (chunk && (chunk + ' ' + trimmed).length > 200) {
+                result.push({ text: chunk.trim(), el: node });
+                chunk = trimmed;
+              } else {
+                chunk = chunk ? chunk + ' ' + trimmed : trimmed;
+              }
+            }
+            if (chunk.trim()) result.push({ text: chunk.trim(), el: node });
+          }
+        });
+      }
+
+      return result;
+    }
+
+    function clearHighlight() {
+      if (activeHighlightedEl) {
+        activeHighlightedEl.classList.remove('fl-aub-highlight');
+        activeHighlightedEl = null;
+      }
+    }
+
+    function highlightCurrentElement() {
+      clearHighlight();
+      const item = chunks[currentIndex];
+      if (!item || !item.el) return;
+      if (item.el.tagName === 'H1') return;
+      activeHighlightedEl = item.el;
+      activeHighlightedEl.classList.add('fl-aub-highlight');
+    }
+
+    function updateProgressUI() {
+      const total = chunks.length;
+      const done = Math.min(currentIndex + 1, total);
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      if (counterEl) counterEl.textContent = `${done} / ${total}`;
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(pct));
+
+      if (etaEl && total) {
+        const remainingChars = chunks.slice(currentIndex).reduce((acc, c) => acc + (c.text ? c.text.length : 0), 0);
+        const charsPerMin = 850 * getSpeed();
+        const mins = Math.max(1, Math.ceil(remainingChars / charsPerMin));
+        etaEl.textContent = `~${mins}m left`;
+      }
+    }
+
+    function startTimers() {
+      if (!isMobile) {
+        if (keepAliveTimer) clearInterval(keepAliveTimer);
+        keepAliveTimer = setInterval(() => {
+          if (synth.speaking && !synth.paused) {
+            synth.pause();
+            synth.resume();
+          }
+        }, 10000);
+      }
+      if (watchdogTimer) clearInterval(watchdogTimer);
+      watchdogTimer = setInterval(() => {
+        if (isSpeaking && !isPaused && !synth.speaking && Date.now() - lastChunkStartAt > 2500) {
+          speakNextChunk();
+        }
+      }, 3000);
+    }
+
+    function stopTimers() {
+      if (keepAliveTimer) {
+        clearInterval(keepAliveTimer);
+        keepAliveTimer = null;
+      }
+      if (watchdogTimer) {
+        clearInterval(watchdogTimer);
+        watchdogTimer = null;
+      }
+    }
+
+    function stopPlayback() {
+      stopTimers();
+      synth.cancel();
+      stopBackgroundKeepAliveMedia();
+      releaseWakeLock();
+      clearHighlight();
+      currentUtterance = null;
+      isSpeaking = false;
+      isPaused = false;
+      chunks = [];
+      currentIndex = 0;
+
+      if (speechText) speechText.textContent = 'Listen';
+      if (playIconWrap) playIconWrap.innerHTML = ICON_VOLUME;
+      if (playerPanel) playerPanel.classList.add('fl-aub-hidden');
+      if (progressFill) progressFill.style.width = '0%';
+    }
+
+    function pauseSpeech() {
+      if (!isSpeaking || isPaused) return;
+      isPaused = true;
+      synth.cancel();
+      stopTimers();
+      pauseBackgroundKeepAliveMedia();
+      releaseWakeLock();
+      if (speechText) speechText.textContent = 'Resume';
+      if (playIconWrap) playIconWrap.innerHTML = ICON_PLAY;
+      if (statusLabel) statusLabel.textContent = 'Paused';
+      if (eqWrap) eqWrap.classList.add('fl-aub-eq-paused');
+    }
+
+    function resumeSpeech() {
+      if (!isSpeaking) {
+        startSpeech();
+        return;
+      }
+      if (!isPaused) return;
+      isPaused = false;
+      if (speechText) speechText.textContent = 'Pause';
+      if (playIconWrap) playIconWrap.innerHTML = ICON_PAUSE;
+      if (statusLabel) statusLabel.textContent = 'Playing...';
+      if (eqWrap) eqWrap.classList.remove('fl-aub-eq-paused');
+      startBackgroundKeepAliveMedia();
+      requestWakeLock();
+      startTimers();
+      speakNextChunk();
+    }
+
+    function jumpChunk(delta) {
+      if (!isSpeaking || !chunks.length) return;
+      const target = Math.max(0, Math.min(chunks.length - 1, currentIndex + delta));
+      currentIndex = target;
+      updateProgressUI();
+      highlightCurrentElement();
+      if (!isPaused) {
+        synth.cancel();
+        speakNextChunk();
+      }
+    }
+
+    function speakNextChunk() {
+      if (!isSpeaking || isPaused) return;
+
+      if (currentIndex >= chunks.length) {
+        stopPlayback();
+        return;
+      }
+
+      updateProgressUI();
+      highlightCurrentElement();
+
+      const text = chunks[currentIndex].text;
+      const utterance = new SpeechSynthesisUtterance(text);
+      currentUtterance = utterance;
+      lastChunkStartAt = Date.now();
+
+      if (!selectedVoice) initVoice();
+      utterance.lang = selectedVoice?.lang || 'hi-IN';
+      utterance.rate = getSpeed();
+      utterance.pitch = 1.0;
+      if (selectedVoice) utterance.voice = selectedVoice;
+
+      utterance.onend = function () {
+        if (!isSpeaking || isPaused) return;
+        currentIndex++;
+        setTimeout(speakNextChunk, 60);
+      };
+
+      utterance.onerror = function (e) {
+        if (!isSpeaking || isPaused) return;
+        if (e.error !== 'canceled' && e.error !== 'interrupted') {
+          currentIndex++;
+          setTimeout(speakNextChunk, 60);
+        }
+      };
+
+      synth.speak(currentUtterance);
+    }
+
+    function startSpeech() {
+      initVoice();
+      chunks = getArticleChunks();
+      if (!chunks.length) return;
+
+      synth.cancel();
+      currentIndex = 0;
+      isSpeaking = true;
+      isPaused = false;
+
+      if (speechText) speechText.textContent = 'Pause';
+      if (playIconWrap) playIconWrap.innerHTML = ICON_PAUSE;
+      if (statusLabel) statusLabel.textContent = 'Playing...';
+      if (eqWrap) eqWrap.classList.remove('fl-aub-eq-paused');
+      if (playerPanel) playerPanel.classList.remove('fl-aub-hidden');
+
+      startBackgroundKeepAliveMedia();
+      requestWakeLock();
+      startTimers();
+      speakNextChunk();
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener('click', function () {
+        synth.getVoices();
+        if (!isSpeaking) {
+          startSpeech();
+        } else if (isPaused) {
+          resumeSpeech();
+        } else {
+          pauseSpeech();
+        }
+      });
+    }
+
+    if (stopBtn) stopBtn.addEventListener('click', stopPlayback);
+    if (prevBtn) prevBtn.addEventListener('click', () => jumpChunk(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => jumpChunk(1));
+
+    if (progressTrack) {
+      progressTrack.addEventListener('click', function (e) {
+        if (!isSpeaking || !chunks.length) return;
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        currentIndex = Math.min(chunks.length - 1, Math.floor(ratio * chunks.length));
+        updateProgressUI();
+        highlightCurrentElement();
+        if (!isPaused) {
+          synth.cancel();
+          speakNextChunk();
+        }
+      });
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && isSpeaking && !isPaused) {
+        requestWakeLock();
+        startBackgroundKeepAliveMedia();
+        if (!synth.speaking) {
+          speakNextChunk();
+        }
+      }
+    });
+
+    window.addEventListener('beforeunload', function () {
+      synth.cancel();
+      stopTimers();
+      stopBackgroundKeepAliveMedia();
+      releaseWakeLock();
+      if (silentAudioUrl) URL.revokeObjectURL(silentAudioUrl);
+    });
+  })();
+</script>
