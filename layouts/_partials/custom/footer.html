@@ -128,6 +128,7 @@
         <li><a href="/courses/">Courses</a></li>
         <li><a href="/guides/">Guides</a></li>
         <li><a href="/practice/">Practice</a></li>
+        <li><a href="/bookmarks/">Bookmarks &amp; Progress</a></li>
       </ul>
     </div>
 
@@ -202,4 +203,7 @@
     </ul>
   </div>
 </div>
-{{ partial "custom/learning-tracker.html" . }}
+{{- with resources.Get "js/fincz-learning.js" -}}
+  {{- $learningJS := . | minify | fingerprint -}}
+  <script src="{{ $learningJS.RelPermalink }}" integrity="{{ $learningJS.Data.Integrity }}"></script>
+{{- end -}}
