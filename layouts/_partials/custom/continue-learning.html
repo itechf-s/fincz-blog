@@ -9,23 +9,43 @@
 {{- if .IsHome -}}
   {{- $mode = "home" -}}
 {{- else if and (eq .Section "courses") (not .IsPage) -}}
-  {{- $parts := split (strings.Trim "/" .RelPermalink) "/" -}}
+  {{- $parts := split (strings.Trim .RelPermalink "/") "/" -}}
   {{- if eq (len $parts) 1 -}}
     {{- $mode = "courses-index" -}}
-  {{- else if eq (len $parts) 2 -}}
+  {{- else if ge (len $parts) 2 -}}
     {{- $mode = "course-landing" -}}
     {{- $courseSlug = index $parts 1 -}}
-    {{- $courseTitle = .Title -}}
-    {{- range .RegularPagesRecursive.ByWeight -}}
-      {{- $base := "" -}}
-      {{- with .File -}}{{- $base = .ContentBaseName -}}{{- end -}}
-      {{- if and (ne $base "syllabus") (not (strings.HasSuffix $base "-plan")) -}}
-        {{- $totalLessons = add $totalLessons 1 -}}
-        {{- if eq $firstLessonUrl "" -}}
-          {{- $firstLessonUrl = .RelPermalink -}}
-          {{- $firstLessonTitle = .Title -}}
+    {{- with site.GetPage (printf "/courses/%s" $courseSlug) -}}
+      {{- $courseTitle = .Title -}}
+      {{- range .RegularPagesRecursive.ByWeight -}}
+        {{- $base := "" -}}
+        {{- with .File -}}{{- $base = .ContentBaseName -}}{{- end -}}
+        {{- if and (ne $base "syllabus") (not (strings.HasSuffix $base "-plan")) -}}
+          {{- $totalLessons = add $totalLessons 1 -}}
+          {{- if eq $firstLessonUrl "" -}}
+            {{- $firstLessonUrl = .RelPermalink -}}
+            {{- $firstLessonTitle = .Title -}}
+          {{- end -}}
         {{- end -}}
       {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $coursesMeta := dict -}}
+{{- if or (eq $mode "home") (eq $mode "courses-index") -}}
+  {{- with site.GetPage "/courses" -}}
+    {{- range .Sections -}}
+      {{- $cSlug := path.Base (strings.TrimSuffix "/" .RelPermalink) -}}
+      {{- $cCount := 0 -}}
+      {{- range .RegularPagesRecursive -}}
+        {{- $base := "" -}}
+        {{- with .File -}}{{- $base = .ContentBaseName -}}{{- end -}}
+        {{- if and (ne $base "syllabus") (not (strings.HasSuffix $base "-plan")) -}}
+          {{- $cCount = add $cCount 1 -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $coursesMeta = merge $coursesMeta (dict $cSlug (dict "title" .Title "total" $cCount)) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
@@ -40,6 +60,7 @@
     data-total-lessons="{{ $totalLessons }}"
     data-first-url="{{ $firstLessonUrl }}"
     data-first-title="{{ $firstLessonTitle }}"
+    data-courses-meta='{{ $coursesMeta | jsonify }}'
     aria-label="Continue Learning and Bookmarks"
   >
     <div class="fl-cw-header">
@@ -378,6 +399,41 @@
       color: #dc2626;
     }
 
+    .fl-card-progress {
+      margin: auto 1rem 0.85rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid rgba(226, 232, 240, 0.7);
+    }
+    .dark .fl-card-progress {
+      border-top-color: rgba(51, 65, 85, 0.75);
+    }
+    .fl-card-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 0.25rem;
+    }
+    .dark .fl-card-progress-meta {
+      color: #94a3b8;
+    }
+    .fl-card-progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(203, 213, 225, 0.65);
+      overflow: hidden;
+    }
+    .dark .fl-card-progress-track {
+      background: rgba(51, 65, 85, 0.85);
+    }
+    .fl-card-progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgb(1, 97, 239) 0%, #16a34a 100%);
+    }
+
     @media (max-width: 640px) {
       .fl-cw-root {
         padding: 0.95rem;
@@ -417,6 +473,10 @@
         var totalLessons = parseInt(root.dataset.totalLessons || '0', 10) || 0;
         var firstUrl = root.dataset.firstUrl || '';
         var firstTitle = root.dataset.firstTitle || '';
+        var coursesMeta = {};
+        try {
+          coursesMeta = JSON.parse(root.dataset.coursesMeta || '{}') || {};
+        } catch (e) {}
 
         var progressWrap = document.getElementById('fl-cw-progress-wrap');
         var progressLabel = document.getElementById('fl-cw-progress-label');
@@ -466,12 +526,41 @@
         var completedCount = 0;
         if (mode === 'course-landing') {
           completedCount = allCompleted.filter(function (c) { return c.courseSlug === courseSlug; }).length;
-        } else if (targetResume && targetResume.courseSlug && targetResume.totalLessons > 0) {
+        } else if (targetResume && targetResume.courseSlug) {
           completedCount = allCompleted.filter(function (c) { return c.courseSlug === targetResume.courseSlug; }).length;
-          totalLessons = targetResume.totalLessons;
+          totalLessons = targetResume.totalLessons || (coursesMeta[targetResume.courseSlug] && coursesMeta[targetResume.courseSlug].total) || 0;
         }
 
-        var hasAnyData = Boolean(targetResume || relevantBookmarks.length > 0 || completedCount > 0);
+        var hasAnyData = Boolean(
+          (mode === 'course-landing' && totalLessons > 0) ||
+          targetResume ||
+          relevantBookmarks.length > 0 ||
+          completedCount > 0
+        );
+
+        // Decorate course cards on Homepage / Courses Index with % progress
+        if (mode === 'home' || mode === 'courses-index') {
+          document.querySelectorAll('a.hextra-card[href*="/courses/"]').forEach(function (card) {
+            var existing = card.querySelector('.fl-card-progress');
+            if (existing) existing.remove();
+            var href = card.getAttribute('href') || '';
+            var parts = href.replace(/^\/+|\/+$/g, '').split('/');
+            if (parts.length < 2 || parts[0] !== 'courses') return;
+            var slug = parts[1];
+            var meta = coursesMeta[slug];
+            if (!meta || !meta.total) return;
+            var doneInCourse = allCompleted.filter(function (c) { return c.courseSlug === slug; }).length;
+            var hasVisit = Boolean(state.lastReadByCourse[slug]);
+            if (doneInCourse === 0 && !hasVisit) return;
+            var cPct = Math.min(100, Math.round((doneInCourse / meta.total) * 100));
+            var prog = document.createElement('div');
+            prog.className = 'fl-card-progress';
+            prog.innerHTML =
+              '<div class="fl-card-progress-meta"><span>' + doneInCourse + '/' + meta.total + ' lessons</span><span>' + cPct + '%</span></div>' +
+              '<div class="fl-card-progress-track"><div class="fl-card-progress-fill" style="width:' + cPct + '%"></div></div>';
+            card.appendChild(prog);
+          });
+        }
 
         if (!hasAnyData) {
           root.classList.add('fl-cw-hidden');

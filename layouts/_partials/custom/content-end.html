@@ -16,7 +16,7 @@
 
     {{- $courseSlug := "" -}}
     {{- $courseTitle := "" -}}
-    {{- $parts := split (strings.Trim "/" .RelPermalink) "/" -}}
+    {{- $parts := split (strings.Trim .RelPermalink "/") "/" -}}
     {{- if ge (len $parts) 2 -}}
       {{- $courseSlug = index $parts 1 -}}
       {{- with site.GetPage (printf "/courses/%s" $courseSlug) -}}
@@ -34,9 +34,8 @@
       data-course-title="{{ $courseTitle }}"
       data-next-url="{{ if $next }}{{ $next.RelPermalink }}{{ end }}"
     >
-      <div class="fl-lec-info">
-        <span id="fl-lec-badge" class="fl-lec-badge">Lesson Progress</span>
-        <p id="fl-lec-heading" class="fl-lec-title">Mark lesson complete</p>
+      <div id="fl-lec-info" class="fl-lec-info fl-lec-hidden">
+        <span class="fl-lec-done-pill">Completed ✓</span>
       </div>
 
       <div class="fl-lec-actions">
@@ -77,42 +76,29 @@
         border-color: rgba(51, 65, 85, 0.85);
         background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.78) 100%);
       }
+      .fl-lec-hidden {
+        display: none !important;
+      }
       .fl-lec-info {
-        min-width: 0;
-        flex: 1 1 220px;
+        display: flex;
+        align-items: center;
       }
-      .fl-lec-badge {
-        display: inline-block;
-        font-size: 0.7rem;
+      .fl-lec-done-pill {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.82rem;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: rgb(1, 97, 239);
-        margin-bottom: 0.2rem;
-      }
-      .dark .fl-lec-badge {
-        color: #60a5fa;
-      }
-      .fl-lec-badge.is-done {
         color: #16a34a;
       }
-      .dark .fl-lec-badge.is-done {
+      .dark .fl-lec-done-pill {
         color: #4ade80;
-      }
-      .fl-lec-title {
-        margin: 0 !important;
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: #0f172a;
-      }
-      .dark .fl-lec-title {
-        color: #f1f5f9;
       }
       .fl-lec-actions {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 0.5rem;
+        margin-left: auto;
       }
       .fl-lec-btn-sec,
       .fl-lec-btn-pri {
@@ -194,8 +180,7 @@
             courseTitle: card.dataset.courseTitle || ''
           };
           var nextUrl = card.dataset.nextUrl || '';
-          var badge = document.getElementById('fl-lec-badge');
-          var heading = document.getElementById('fl-lec-heading');
+          var info = document.getElementById('fl-lec-info');
           var bmBtn = document.getElementById('fl-lec-bm-btn');
           var bmText = document.getElementById('fl-lec-bm-text');
           var nextBtn = document.getElementById('fl-lec-next-btn');
@@ -207,14 +192,8 @@
             var done = FL.isCompleted(meta.url);
             var bm = FL.isBookmarked(meta.url);
 
-            if (badge) {
-              badge.textContent = done ? 'Completed ✓' : 'Lesson Progress';
-              badge.classList.toggle('is-done', done);
-            }
-            if (heading) {
-              heading.textContent = done
-                ? 'Lesson completed ✓'
-                : 'Mark lesson complete';
+            if (info) {
+              info.classList.toggle('fl-lec-hidden', !done);
             }
             if (bmBtn && bmText) {
               bmBtn.classList.toggle('is-bookmarked', bm);
@@ -226,7 +205,7 @@
             }
             if (doneBtn && doneText) {
               doneBtn.classList.toggle('is-done', done);
-              doneText.textContent = done ? 'Completed ✓' : 'Mark Complete';
+              doneText.textContent = done ? 'Done' : 'Mark Complete';
             }
           }
 

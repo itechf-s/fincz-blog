@@ -6,7 +6,7 @@
 {{- $courseTitle := "" -}}
 {{- $totalLessons := 0 -}}
 {{- if eq .Section "courses" -}}
-  {{- $parts := split (strings.Trim "/" .RelPermalink) "/" -}}
+  {{- $parts := split (strings.Trim .RelPermalink "/") "/" -}}
   {{- if ge (len $parts) 2 -}}
     {{- $courseSlug = index $parts 1 -}}
     {{- with site.GetPage (printf "/courses/%s" $courseSlug) -}}
@@ -33,6 +33,17 @@
   data-course-title="{{ $courseTitle }}"
   data-total-lessons="{{ $totalLessons }}"
 >
+  {{- if and (eq $section "courses") (gt $totalLessons 0) -}}
+    <div id="fl-aub-course-progress" class="fl-aub-cp">
+      <div class="fl-aub-cp-meta">
+        <span class="fl-aub-cp-title">Course Progress</span>
+        <span id="fl-aub-cp-stats" class="fl-aub-cp-stats">0 / {{ $totalLessons }} • 0%</span>
+      </div>
+      <div class="fl-aub-cp-track">
+        <div id="fl-aub-cp-fill" class="fl-aub-cp-fill"></div>
+      </div>
+    </div>
+  {{- end -}}
   <div class="fl-aub-top">
     <div class="fl-aub-left" id="speech-control-container">
       <button
@@ -193,6 +204,58 @@
   .dark .article-utility-bar {
     border-color: rgba(51, 65, 85, 0.8);
     background: linear-gradient(135deg, rgba(30, 41, 59, 0.82) 0%, rgba(15, 23, 42, 0.75) 100%);
+  }
+
+  .fl-aub-cp {
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  }
+  .dark .fl-aub-cp {
+    border-bottom-color: rgba(51, 65, 85, 0.75);
+  }
+  .fl-aub-cp-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .fl-aub-cp-title {
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .dark .fl-aub-cp-title {
+    color: #94a3b8;
+  }
+  .fl-aub-cp-stats {
+    color: rgb(1, 97, 239);
+    font-variant-numeric: tabular-nums;
+  }
+  .dark .fl-aub-cp-stats {
+    color: #60a5fa;
+  }
+  .fl-aub-cp-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(203, 213, 225, 0.65);
+    overflow: hidden;
+  }
+  .dark .fl-aub-cp-track {
+    background: rgba(51, 65, 85, 0.85);
+  }
+  .fl-aub-cp-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, rgb(1, 97, 239) 0%, #16a34a 100%);
+    transition: width 0.3s ease;
   }
 
   .fl-aub-top {
@@ -555,7 +618,59 @@
       padding: 0.65rem 0.75rem;
       border-radius: 0.875rem;
     }
-    .fl-aub-top {
+    .fl-aub-cp {
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  }
+  .dark .fl-aub-cp {
+    border-bottom-color: rgba(51, 65, 85, 0.75);
+  }
+  .fl-aub-cp-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .fl-aub-cp-title {
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .dark .fl-aub-cp-title {
+    color: #94a3b8;
+  }
+  .fl-aub-cp-stats {
+    color: rgb(1, 97, 239);
+    font-variant-numeric: tabular-nums;
+  }
+  .dark .fl-aub-cp-stats {
+    color: #60a5fa;
+  }
+  .fl-aub-cp-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(203, 213, 225, 0.65);
+    overflow: hidden;
+  }
+  .dark .fl-aub-cp-track {
+    background: rgba(51, 65, 85, 0.85);
+  }
+  .fl-aub-cp-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, rgb(1, 97, 239) 0%, #16a34a 100%);
+    transition: width 0.3s ease;
+  }
+
+  .fl-aub-top {
       gap: 0.5rem;
     }
     .fl-aub-left,
@@ -1194,6 +1309,18 @@
         doneBtn.setAttribute('aria-pressed', done ? 'true' : 'false');
         doneBtn.classList.toggle('fl-aub-btn-completed', done);
         doneLabel.textContent = done ? 'Completed' : 'Done';
+      }
+
+      if (meta.courseSlug && meta.totalLessons > 0) {
+        const cpStats = document.getElementById('fl-aub-cp-stats');
+        const cpFill = document.getElementById('fl-aub-cp-fill');
+        const state = FL.getState();
+        const completedCount = Object.keys(state.completed).filter(function (k) {
+          return state.completed[k] && state.completed[k].courseSlug === meta.courseSlug;
+        }).length;
+        const pct = Math.min(100, Math.round((completedCount / meta.totalLessons) * 100));
+        if (cpStats) cpStats.textContent = completedCount + ' / ' + meta.totalLessons + ' • ' + pct + '%';
+        if (cpFill) cpFill.style.width = pct + '%';
       }
     }
 
