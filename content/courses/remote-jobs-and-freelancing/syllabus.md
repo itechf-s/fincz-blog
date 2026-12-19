@@ -2,7 +2,7 @@
 title: "Course Syllabus & Curriculum"
 categories: [ Career, Course ]
 tags: [RemoteWork, Freelancing, ForeignClients, Course]
-description: "Global Remote Jobs & Foreign Freelancing कोर्स का पूरा सिलेबस और 28 चैप्टर्स का इंडेक्स।"
+description: "Global Remote Jobs & Foreign Freelancing कोर्स का पूरा सिलेबस और 32 चैप्टर्स का इंडेक्स।"
 date: 2026-12-18T18:30:00+05:30
 lastmod: 2026-12-18T18:30:00+05:30
 author: ahmad
@@ -11,7 +11,7 @@ type: docs
 
 # 📖 पूरा सिलेबस (Full Curriculum)
 
-नीचे इस कोर्स के सभी **7 मॉड्यूल्स और 28 चैप्टर्स** की पूरी लिस्ट दी गई है:
+नीचे इस कोर्स के सभी **8 मॉड्यूल्स और 32 चैप्टर्स** की पूरी लिस्ट दी गई है:
 
 ---
 
@@ -68,3 +68,11 @@ type: docs
 - [7.2 Remote Job & Freelancing Scams से बचाव](/courses/remote-jobs-and-freelancing/module-07-dos-donts-and-roadmap/02-avoiding-scams/)
 - [7.3 Time-Zone Management & Avoiding Burnout](/courses/remote-jobs-and-freelancing/module-07-dos-donts-and-roadmap/03-timezone-and-burnout/)
 - [7.4 90-Day Action Plan (Infosys से Independent Remote Pro तक)](/courses/remote-jobs-and-freelancing/module-07-dos-donts-and-roadmap/04-90-day-action-plan/)
+
+---
+
+### [Module 8: AI Era Reality & Why Companies Hire Solo Devs Over Infosys/TCS](/courses/remote-jobs-and-freelancing/module-08-ai-era-and-beating-agencies/)
+- [8.1 AI के ज़माने में Companies Remote Human Developers को क्यों Hire करेंगी?](/courses/remote-jobs-and-freelancing/module-08-ai-era-and-beating-agencies/01-will-ai-replace-remote-developers/)
+- [8.2 Clients Infosys/TCS (दलाल कंपनियों) के बजाय Individual Developer को क्यों चुनते हैं?](/courses/remote-jobs-and-freelancing/module-08-ai-era-and-beating-agencies/02-solo-dev-vs-service-companies/)
+- [8.3 बिना बड़ी कंपनी के नाम के Foreign Client का भरोसा (Trust) कैसे जीतें?](/courses/remote-jobs-and-freelancing/module-08-ai-era-and-beating-agencies/03-winning-trust-without-agency-brand/)
+- [8.4 AI-Proof Remote Developer कैसे बनें (2026+ Survival Blueprint)](/courses/remote-jobs-and-freelancing/module-08-ai-era-and-beating-agencies/04-becoming-ai-proof-remote-engineer/)

@@ -29,7 +29,7 @@ type: docs
 
 ---
 
-## 🗺️ **Course Roadmap (7 Modules)**
+## 🗺️ **Course Roadmap (8 Modules)**
 
 ```text
   [ Module 1: Mindset, Reality Check & Jaunpur Shift Blueprint ]
@@ -45,6 +45,8 @@ type: docs
   [ Module 6: Global Payments, Taxes (44ADA / GST LUT) & Legal ]
                                  ↓
   [ Module 7: Do's, Don'ts, Scams & 90-Day Action Plan ]
+                                 ↓
+  [ Module 8: AI Era Reality & Beating Infosys/TCS Agencies ]
 ```
 
 ---
@@ -58,6 +60,7 @@ type: docs
 - 🔹 **[Module 5: Winning Clients, Proposals & Negotiation](/courses/remote-jobs-and-freelancing/module-05-proposals-and-negotiation/)** — High-converting 5-line pitches, discovery calls, USD/EUR pricing और scope-creep control।
 - 🔹 **[Module 6: Global Payments, Taxes & Legal Compliance](/courses/remote-jobs-and-freelancing/module-06-payments-and-taxes/)** — Wise/Payoneer/Skydo/SWIFT + FIRA, Section 44ADA (50% tax-free), GST LUT (0% export GST) और banking hygiene।
 - 🔹 **[Module 7: Do's, Don'ts, Scams & 90-Day Survival Plan](/courses/remote-jobs-and-freelancing/module-07-dos-donts-and-roadmap/)** — Complete Do's & Don'ts, scam alerts, time-zone management और week-by-week 90-day execution tracker।
+- 🔹 **[Module 8: AI Era Reality & Beating Infosys/TCS](/courses/remote-jobs-and-freelancing/module-08-ai-era-and-beating-agencies/)** — AI के दौर में companies remote human devs को क्यों hire करती हैं, dalal/service companies से बेहतर कैसे बनें, और बिना brand name के client trust कैसे जीतें।
 
 ---
 

@@ -56,4 +56,4 @@ type: docs
 **शुभकामनाएं! — Ahmad (Fincz Learn)**
 
 ---
-**Navigation:** [⬅️ पिछला Lesson: 7.3](/courses/remote-jobs-and-freelancing/module-07-dos-donts-and-roadmap/03-timezone-and-burnout/) | [📚 पूरा सिलेबस देखें](/courses/remote-jobs-and-freelancing/syllabus/)
+**Navigation:** [⬅️ पिछला Lesson: 7.3](/courses/remote-jobs-and-freelancing/module-07-dos-donts-and-roadmap/03-timezone-and-burnout/) | [अगला Lesson: 8.1 ➡️](/courses/remote-jobs-and-freelancing/module-08-ai-era-and-beating-agencies/01-will-ai-replace-remote-developers/)

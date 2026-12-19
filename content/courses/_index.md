@@ -8,7 +8,7 @@ Explore comprehensive, hands-on courses designed to take you from fundamentals t
 {{< cards >}}
   {{< card
     title="Global Remote Jobs & Foreign Freelancing (Zero to Pro)"
-    subtitle="7 Modules • 27 Lessons • Safe transition from WFO/Infosys to hometown (Jaunpur), global resume/LinkedIn, top remote job boards & vetted networks, cold outreach, USD rates, 44ADA & GST LUT."
+    subtitle="8 Modules • 32 Lessons • Safe transition from WFO/Infosys to hometown (Jaunpur), global resume/LinkedIn, top remote job boards & vetted networks, cold outreach, USD rates, 44ADA, GST LUT & AI-era solo positioning."
     link="/courses/remote-jobs-and-freelancing/"
     icon="lucide:globe"
   >}}
