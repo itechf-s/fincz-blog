@@ -437,6 +437,12 @@
         }
 
         // Bookmarks List
+        var bmCountEl = document.getElementById('fl-cw-bm-count');
+        if (bmCountEl) {
+          bmCountEl.textContent = relevantBookmarks.length > 0
+            ? 'Saved Bookmarks (' + relevantBookmarks.length + ')'
+            : 'Saved Bookmarks';
+        }
         var maxBookmarks = mode === 'bookmarks' ? 50 : 6;
         if (relevantBookmarks.length > 0 && bmWrap && bmList) {
           bmWrap.classList.remove('fl-cw-hidden');
