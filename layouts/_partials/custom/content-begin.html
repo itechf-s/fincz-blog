@@ -1,3 +1,5 @@
+{{ partial "custom/continue-learning.html" . }}
+
 {{ if and .IsPage (not .IsHome) (not .Params.hide_audio) (in (slice "courses" "guides" "practice" "posts" "notes" "study") .Section) }}
   {{ partial "custom/article-utility-bar.html" . }}
 {{ end }}

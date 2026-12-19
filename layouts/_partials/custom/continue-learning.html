@@ -1,0 +1,580 @@
+{{/* Responsive Continue Learning & Bookmarks Widget (Homepage, /courses/, and Course Landing Pages) */}}
+{{- $mode := "" -}}
+{{- $courseSlug := "" -}}
+{{- $courseTitle := "" -}}
+{{- $totalLessons := 0 -}}
+{{- $firstLessonUrl := "" -}}
+{{- $firstLessonTitle := "" -}}
+
+{{- if .IsHome -}}
+  {{- $mode = "home" -}}
+{{- else if and (eq .Section "courses") (not .IsPage) -}}
+  {{- $parts := split (strings.Trim "/" .RelPermalink) "/" -}}
+  {{- if eq (len $parts) 1 -}}
+    {{- $mode = "courses-index" -}}
+  {{- else if eq (len $parts) 2 -}}
+    {{- $mode = "course-landing" -}}
+    {{- $courseSlug = index $parts 1 -}}
+    {{- $courseTitle = .Title -}}
+    {{- range .RegularPagesRecursive.ByWeight -}}
+      {{- $base := "" -}}
+      {{- with .File -}}{{- $base = .ContentBaseName -}}{{- end -}}
+      {{- if and (ne $base "syllabus") (not (strings.HasSuffix $base "-plan")) -}}
+        {{- $totalLessons = add $totalLessons 1 -}}
+        {{- if eq $firstLessonUrl "" -}}
+          {{- $firstLessonUrl = .RelPermalink -}}
+          {{- $firstLessonTitle = .Title -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $mode -}}
+  <section
+    id="fl-continue-widget"
+    class="fl-cw-root fl-cw-hidden hx:w-full hx:print:hidden"
+    data-mode="{{ $mode }}"
+    data-course-slug="{{ $courseSlug }}"
+    data-course-title="{{ $courseTitle }}"
+    data-total-lessons="{{ $totalLessons }}"
+    data-first-url="{{ $firstLessonUrl }}"
+    data-first-title="{{ $firstLessonTitle }}"
+    aria-label="Continue Learning and Bookmarks"
+  >
+    <div class="fl-cw-header">
+      <div class="fl-cw-title-group">
+        <span class="fl-cw-eyebrow" id="fl-cw-eyebrow">Continue Learning</span>
+        <h2 class="fl-cw-heading" id="fl-cw-heading">Continue Learning</h2>
+      </div>
+      <button type="button" id="fl-cw-clear-btn" class="fl-cw-clear-btn fl-cw-hidden" title="Reset saved progress & bookmarks">
+        Reset
+      </button>
+    </div>
+
+    <!-- Course Progress Bar (Shown on Course Landing or when course stats exist) -->
+    <div id="fl-cw-progress-wrap" class="fl-cw-progress-wrap fl-cw-hidden">
+      <div class="fl-cw-progress-meta">
+        <span id="fl-cw-progress-label">0 / 0 lessons completed</span>
+        <span id="fl-cw-progress-pct">0%</span>
+      </div>
+      <div class="fl-cw-progress-track">
+        <div id="fl-cw-progress-fill" class="fl-cw-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Primary Resume Card -->
+    <div id="fl-cw-resume-card" class="fl-cw-resume-card fl-cw-hidden">
+      <div class="fl-cw-resume-body">
+        <span id="fl-cw-resume-badge" class="fl-cw-resume-badge">Last Read</span>
+        <div id="fl-cw-resume-course" class="fl-cw-resume-course"></div>
+        <div id="fl-cw-resume-title" class="fl-cw-resume-title"></div>
+        <div id="fl-cw-resume-sub" class="fl-cw-resume-sub"></div>
+      </div>
+      <a id="fl-cw-resume-link" href="#" class="fl-cw-resume-btn">
+        <span id="fl-cw-resume-btn-text">Continue Reading</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Saved Bookmarks List -->
+    <div id="fl-cw-bookmarks-wrap" class="fl-cw-bookmarks-wrap fl-cw-hidden">
+      <div class="fl-cw-bm-header">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" class="fl-cw-bm-icon"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+        <span>Saved Bookmarks</span>
+      </div>
+      <ul id="fl-cw-bookmarks-list" class="fl-cw-bookmarks-list"></ul>
+    </div>
+  </section>
+
+  <style>
+    .fl-cw-hidden {
+      display: none !important;
+    }
+    .fl-cw-root {
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0 0 1.75rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(219, 234, 254, 0.95);
+      background: linear-gradient(135deg, rgba(239, 246, 255, 0.75) 0%, #ffffff 100%);
+      box-shadow: 0 2px 10px rgba(1, 97, 239, 0.06);
+      text-align: left;
+    }
+    .dark .fl-cw-root {
+      border-color: rgba(51, 65, 85, 0.85);
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.82) 100%);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .fl-cw-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .fl-cw-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgb(1, 97, 239);
+    }
+    .dark .fl-cw-eyebrow {
+      color: #60a5fa;
+    }
+    .fl-cw-heading {
+      margin: 0.15rem 0 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      font-size: 1.1rem !important;
+      font-weight: 700 !important;
+      line-height: 1.3 !important;
+      color: #0f172a;
+    }
+    .dark .fl-cw-heading {
+      color: #f8fafc;
+    }
+    .fl-cw-clear-btn {
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: transparent;
+      color: #64748b;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .fl-cw-clear-btn:hover {
+      color: #dc2626;
+      border-color: rgba(220, 38, 38, 0.4);
+    }
+
+    .fl-cw-progress-wrap {
+      margin-bottom: 0.9rem;
+    }
+    .fl-cw-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 0.35rem;
+    }
+    .dark .fl-cw-progress-meta {
+      color: #cbd5e1;
+    }
+    .fl-cw-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(203, 213, 225, 0.7);
+      overflow: hidden;
+    }
+    .dark .fl-cw-progress-track {
+      background: rgba(51, 65, 85, 0.9);
+    }
+    .fl-cw-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgb(1, 97, 239) 0%, #16a34a 100%);
+      transition: width 0.3s ease;
+    }
+
+    .fl-cw-resume-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0.875rem;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+    }
+    .dark .fl-cw-resume-card {
+      background: rgba(15, 23, 42, 0.7);
+      border-color: rgba(51, 65, 85, 0.85);
+    }
+    .fl-cw-resume-body {
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+    .fl-cw-resume-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.4rem;
+      background: rgba(1, 97, 239, 0.1);
+      color: rgb(1, 97, 239);
+      margin-bottom: 0.25rem;
+    }
+    .dark .fl-cw-resume-badge {
+      background: rgba(96, 165, 250, 0.16);
+      color: #60a5fa;
+    }
+    .fl-cw-resume-course {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 0.1rem;
+    }
+    .dark .fl-cw-resume-course {
+      color: #94a3b8;
+    }
+    .fl-cw-resume-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .dark .fl-cw-resume-title {
+      color: #f8fafc;
+    }
+    .fl-cw-resume-sub {
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 0.2rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dark .fl-cw-resume-sub {
+      color: #94a3b8;
+    }
+    .fl-cw-resume-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 40px;
+      padding: 0.55rem 1rem;
+      border-radius: 0.75rem;
+      background: rgb(1, 97, 239);
+      color: #ffffff !important;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none !important;
+      box-shadow: 0 2px 6px rgba(1, 97, 239, 0.25);
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+    .fl-cw-resume-btn:hover {
+      background: rgb(1, 80, 200);
+    }
+
+    .fl-cw-bookmarks-wrap {
+      margin-top: 0.95rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed rgba(203, 213, 225, 0.8);
+    }
+    .dark .fl-cw-bookmarks-wrap {
+      border-top-color: rgba(71, 85, 105, 0.7);
+    }
+    .fl-cw-bm-header {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 0.5rem;
+    }
+    .dark .fl-cw-bm-header {
+      color: #e2e8f0;
+    }
+    .fl-cw-bm-icon {
+      color: #d97706;
+    }
+    .dark .fl-cw-bm-icon {
+      color: #fbbf24;
+    }
+    .fl-cw-bookmarks-list {
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.5rem;
+    }
+    .fl-cw-bm-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 0.65rem;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      min-width: 0;
+    }
+    .dark .fl-cw-bm-item {
+      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(51, 65, 85, 0.8);
+    }
+    .fl-cw-bm-link {
+      min-width: 0;
+      flex: 1;
+      text-decoration: none !important;
+    }
+    .fl-cw-bm-title {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.3;
+    }
+    .dark .fl-cw-bm-title {
+      color: #f1f5f9;
+    }
+    .fl-cw-bm-link:hover .fl-cw-bm-title {
+      color: rgb(1, 97, 239);
+    }
+    .dark .fl-cw-bm-link:hover .fl-cw-bm-title {
+      color: #60a5fa;
+    }
+    .fl-cw-bm-meta {
+      display: block;
+      font-size: 0.72rem;
+      color: #64748b;
+      margin-top: 0.1rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dark .fl-cw-bm-meta {
+      color: #94a3b8;
+    }
+    .fl-cw-bm-remove {
+      width: 32px;
+      height: 32px;
+      border-radius: 0.5rem;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fl-cw-bm-remove:hover {
+      background: rgba(239, 68, 68, 0.12);
+      color: #dc2626;
+    }
+
+    @media (max-width: 640px) {
+      .fl-cw-root {
+        padding: 0.95rem;
+        border-radius: 0.875rem;
+      }
+      .fl-cw-heading {
+        font-size: 1rem !important;
+      }
+      .fl-cw-resume-card {
+        padding: 0.75rem 0.85rem;
+      }
+      .fl-cw-resume-btn {
+        width: 100%;
+        min-height: 44px;
+      }
+      .fl-cw-bookmarks-list {
+        grid-template-columns: 1fr;
+      }
+      .fl-cw-bm-remove {
+        width: 36px;
+        height: 36px;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      function renderContinueWidget() {
+        var root = document.getElementById('fl-continue-widget');
+        if (!root || !window.FinczLearn) return;
+
+        var FL = window.FinczLearn;
+        var state = FL.getState();
+        var mode = root.dataset.mode || '';
+        var courseSlug = root.dataset.courseSlug || '';
+        var courseTitle = root.dataset.courseTitle || '';
+        var totalLessons = parseInt(root.dataset.totalLessons || '0', 10) || 0;
+        var firstUrl = root.dataset.firstUrl || '';
+        var firstTitle = root.dataset.firstTitle || '';
+
+        var progressWrap = document.getElementById('fl-cw-progress-wrap');
+        var progressLabel = document.getElementById('fl-cw-progress-label');
+        var progressPct = document.getElementById('fl-cw-progress-pct');
+        var progressFill = document.getElementById('fl-cw-progress-fill');
+
+        var resumeCard = document.getElementById('fl-cw-resume-card');
+        var resumeBadge = document.getElementById('fl-cw-resume-badge');
+        var resumeCourse = document.getElementById('fl-cw-resume-course');
+        var resumeTitle = document.getElementById('fl-cw-resume-title');
+        var resumeSub = document.getElementById('fl-cw-resume-sub');
+        var resumeLink = document.getElementById('fl-cw-resume-link');
+        var resumeBtnText = document.getElementById('fl-cw-resume-btn-text');
+
+        var bmWrap = document.getElementById('fl-cw-bookmarks-wrap');
+        var bmList = document.getElementById('fl-cw-bookmarks-list');
+        var clearBtn = document.getElementById('fl-cw-clear-btn');
+
+        var allBookmarks = Object.keys(state.bookmarks).map(function (k) { return state.bookmarks[k]; });
+        allBookmarks.sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); });
+
+        var allCompleted = Object.keys(state.completed).map(function (k) { return state.completed[k]; });
+
+        // Filter for course-landing mode
+        var relevantBookmarks = mode === 'course-landing'
+          ? allBookmarks.filter(function (b) { return b.courseSlug === courseSlug; })
+          : allBookmarks;
+
+        var targetResume = null;
+        if (mode === 'course-landing') {
+          targetResume = state.lastReadByCourse[courseSlug] || null;
+        } else if (mode === 'courses-index') {
+          // Pick most recently updated course
+          var latestCourse = null;
+          Object.keys(state.lastReadByCourse).forEach(function (slug) {
+            var item = state.lastReadByCourse[slug];
+            if (!latestCourse || (item.updatedAt || 0) > (latestCourse.updatedAt || 0)) {
+              latestCourse = item;
+            }
+          });
+          targetResume = latestCourse;
+        } else {
+          targetResume = state.lastVisited || null;
+        }
+
+        // Course-specific completed count
+        var completedCount = 0;
+        if (mode === 'course-landing') {
+          completedCount = allCompleted.filter(function (c) { return c.courseSlug === courseSlug; }).length;
+        } else if (targetResume && targetResume.courseSlug && targetResume.totalLessons > 0) {
+          completedCount = allCompleted.filter(function (c) { return c.courseSlug === targetResume.courseSlug; }).length;
+          totalLessons = targetResume.totalLessons;
+        }
+
+        var hasAnyData = Boolean(targetResume || relevantBookmarks.length > 0 || completedCount > 0);
+
+        if (!hasAnyData) {
+          root.classList.add('fl-cw-hidden');
+          return;
+        }
+        root.classList.remove('fl-cw-hidden');
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('fl-cw-hidden', mode === 'course-landing' && !targetResume && relevantBookmarks.length === 0 && completedCount === 0);
+          clearBtn.onclick = function () {
+            if (window.confirm('Clear all saved learning progress and bookmarks?')) {
+              FL.clearAll();
+            }
+          };
+        }
+
+        // Progress Bar
+        if (totalLessons > 0 && progressWrap) {
+          var pct = Math.min(100, Math.round((completedCount / totalLessons) * 100));
+          progressWrap.classList.remove('fl-cw-hidden');
+          progressLabel.textContent = completedCount + ' / ' + totalLessons + ' done';
+          progressPct.textContent = pct + '%';
+          progressFill.style.width = pct + '%';
+        } else if (progressWrap) {
+          progressWrap.classList.add('fl-cw-hidden');
+        }
+
+        // Resume Card
+        if (targetResume && resumeCard) {
+          resumeCard.classList.remove('fl-cw-hidden');
+          resumeBadge.textContent = 'Last Read';
+          resumeCourse.textContent = targetResume.courseTitle || (targetResume.section ? targetResume.section.toUpperCase() : '');
+          resumeTitle.textContent = targetResume.title || 'Continue Lesson';
+          if (targetResume.headingText) {
+            resumeSub.textContent = targetResume.headingText + (targetResume.scrollPct ? ' (' + targetResume.scrollPct + '%)' : '');
+          } else if (targetResume.scrollPct > 5) {
+            resumeSub.textContent = targetResume.scrollPct + '% read';
+          } else {
+            resumeSub.textContent = 'Resume lesson';
+          }
+          resumeLink.href = targetResume.url;
+          resumeBtnText.textContent = 'Resume';
+        } else if (mode === 'course-landing' && firstUrl && resumeCard) {
+          resumeCard.classList.remove('fl-cw-hidden');
+          resumeBadge.textContent = 'Start';
+          resumeCourse.textContent = courseTitle;
+          resumeTitle.textContent = firstTitle || 'Lesson 1';
+          resumeSub.textContent = 'Begin course';
+          resumeLink.href = firstUrl;
+          resumeBtnText.textContent = 'Start';
+        } else if (resumeCard) {
+          resumeCard.classList.add('fl-cw-hidden');
+        }
+
+        // Bookmarks List
+        if (relevantBookmarks.length > 0 && bmWrap && bmList) {
+          bmWrap.classList.remove('fl-cw-hidden');
+          bmList.innerHTML = '';
+          relevantBookmarks.slice(0, 6).forEach(function (bm) {
+            var li = document.createElement('li');
+            li.className = 'fl-cw-bm-item';
+
+            var link = document.createElement('a');
+            link.className = 'fl-cw-bm-link';
+            link.href = bm.url;
+
+            var titleSpan = document.createElement('span');
+            titleSpan.className = 'fl-cw-bm-title';
+            titleSpan.textContent = bm.title || bm.url;
+            link.appendChild(titleSpan);
+
+            var metaSpan = document.createElement('span');
+            metaSpan.className = 'fl-cw-bm-meta';
+            metaSpan.textContent = bm.headingText
+              ? bm.headingText
+              : (bm.courseTitle || bm.section || 'Saved');
+            link.appendChild(metaSpan);
+
+            var remBtn = document.createElement('button');
+            remBtn.type = 'button';
+            remBtn.className = 'fl-cw-bm-remove';
+            remBtn.title = 'Remove bookmark';
+            remBtn.setAttribute('aria-label', 'Remove bookmark');
+            remBtn.textContent = '×';
+            remBtn.addEventListener('click', function () {
+              FL.removeBookmark(bm.url);
+            });
+
+            li.appendChild(link);
+            li.appendChild(remBtn);
+            bmList.appendChild(li);
+          });
+        } else if (bmWrap) {
+          bmWrap.classList.add('fl-cw-hidden');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderContinueWidget);
+      } else {
+        renderContinueWidget();
+      }
+      window.addEventListener('fincz:learning-updated', renderContinueWidget);
+    })();
+  </script>
+{{- end -}}
