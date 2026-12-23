@@ -28,3 +28,7 @@ weight: 30
    Claude Code / Cursor का प्रो इस्तेमाल करके क्लाइंट के लिए 3x तेज़ी और बेहतर टेस्टिंग के साथ काम करना।
 4. **[3.4 Mock Interviews & Behavioral Rounds](/courses/remote-jobs-and-freelancing/module-03-interview-preparation/04-mock-interviews-and-behavioral/)**  
    US/EU cultural fit, ownership सवाल और STAR फ्रेमवर्क से दमदार जवाब देना।
+5. **[3.5 Tech-Stack, Database & Debugging Rounds](/courses/remote-jobs-and-freelancing/module-03-interview-preparation/05-tech-stack-and-domain-prep/)**  
+   Frontend/Backend के ज़रूरी टॉपिक्स, SQL query optimization, और Live Debugging / PR Review राउंड्स की पूरी तैयारी।
+6. **[3.6 Complete 60-Day Prep Roadmap, Master Resources & Cheat Sheet](/courses/remote-jobs-and-freelancing/module-03-interview-preparation/06-60-day-prep-roadmap-and-resources/)**  
+   नौकरी के साथ 8-हफ्ते का स्टडी प्लान, सभी फ्री रिसोर्सेस की लिस्ट, 24-Hour Checklist और Mistake Tracker।
