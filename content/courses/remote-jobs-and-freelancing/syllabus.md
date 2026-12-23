@@ -2,7 +2,7 @@
 title: "Course Syllabus & Curriculum"
 categories: [ Career, Course ]
 tags: [RemoteWork, Freelancing, ForeignClients, Course]
-description: "Global Remote Jobs & Foreign Freelancing कोर्स का पूरा सिलेबस और 36 चैप्टर्स का इंडेक्स।"
+description: "Global Remote Jobs & Foreign Freelancing कोर्स का पूरा सिलेबस और 37 चैप्टर्स का इंडेक्स।"
 date: 2026-12-18T18:30:00+05:30
 lastmod: 2026-12-18T18:30:00+05:30
 author: ahmad
@@ -12,7 +12,7 @@ weight: 1
 
 # 📖 पूरा सिलेबस (Full Curriculum)
 
-नीचे इस कोर्स के सभी **8 मॉड्यूल्स और 36 चैप्टर्स** की पूरी लिस्ट दी गई है:
+नीचे इस कोर्स के सभी **8 मॉड्यूल्स और 37 चैप्टर्स** की पूरी लिस्ट दी गई है:
 
 ---
 
@@ -49,6 +49,7 @@ weight: 1
 - [4.2 Direct Startup & Remote Job Boards (Wellfound, YC, RemoteOK)](/courses/remote-jobs-and-freelancing/module-04-platforms-and-outreach/02-startup-and-remote-job-boards/)
 - [4.3 Freelancing Platforms Mastery (Upwork, Contra, LinkedIn Services)](/courses/remote-jobs-and-freelancing/module-04-platforms-and-outreach/03-freelancing-platforms-mastery/)
 - [4.4 Cold Outreach & Hidden Job Market (Founders तक सीधा पहुंचना)](/courses/remote-jobs-and-freelancing/module-04-platforms-and-outreach/04-cold-outreach-hidden-market/)
+- [4.5 Daily 90-Minute Job Hunt System & Application Tracker](/courses/remote-jobs-and-freelancing/module-04-platforms-and-outreach/05-daily-job-hunt-system-and-tracker/)
 
 ---
 

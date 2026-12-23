@@ -25,6 +25,8 @@ weight: 40
 2. **[4.2 Direct Startup & Remote Job Boards (Wellfound, YC, RemoteOK)](/courses/remote-jobs-and-freelancing/module-04-platforms-and-outreach/02-startup-and-remote-job-boards/)**  
    फुल-टाइम ग्लोबल रिमोट नौकरियों के लिए टॉप 10 असली वेबसाइट्स।
 3. **[4.3 Freelancing Platforms Mastery (Upwork, Contra, LinkedIn Services)](/courses/remote-jobs-and-freelancing/module-04-platforms-and-outreach/03-freelancing-platforms-mastery/)**  
-   Upwork और Contra पर जीरो से पहले 3 विदेशी क्लाइंट्स और 5-स्टार रिव्यू कैसे पाएं।
+   Upwork Connects फिल्टर, Specialized Profile, Contra (0% fee) और पहले 3 क्लाइंट्स को Retainer में बदलना।
 4. **[4.4 Cold Outreach & Hidden Job Market](/courses/remote-jobs-and-freelancing/module-04-platforms-and-outreach/04-cold-outreach-hidden-market/)**  
-   60% नौकरियां कभी पोस्ट नहीं होतीं — सीधे CEOs/CTOs को ईमेल और DM करके इंटरव्यू लाना।
+   सीधे Founders/CTOs व बुटीक एजेंसियों के ईमेल ढूंढना, 3 Outreach टेम्पलेट्स और 3-Step फॉलो-अप।
+5. **[4.5 Daily 90-Minute Job Hunt System & Application Tracker](/courses/remote-jobs-and-freelancing/module-04-platforms-and-outreach/05-daily-job-hunt-system-and-tracker/)**  
+   40-30-20-10 चैनल स्प्लिट, रोज़ाना 90-मिनट रूटीन, CRM Tracker और Funnel Math।
