@@ -25,6 +25,8 @@ weight: 60
 2. **[6.2 Section 44ADA Tax Magic (50% Tax-Free Income Rule)](/courses/remote-jobs-and-freelancing/module-06-payments-and-taxes/02-section-44ada-tax-guide/)**  
    सैलरी वालों से आधा टैक्स कैसे दें — ₹75 लाख तक की कमाई पर Presumptive Taxation का जादू।
 3. **[6.3 GST, LUT & Export of Services (0% GST)](/courses/remote-jobs-and-freelancing/module-06-payments-and-taxes/03-gst-lut-export-services/)**  
-   ₹20 लाख से ऊपर कमाई होने पर GST रजिस्ट्रेशन और LUT फाइल करके **0% GST** पर इनवॉइस बनाना।
+   ₹20L नियम, घर के पते पर GST, LUT (RFD-11) से **0% GST**, SAC `998314` और ITC का फायदा।
 4. **[6.4 Banking Hygiene & Financial Freedom Plan](/courses/remote-jobs-and-freelancing/module-06-payments-and-taxes/04-banking-hygiene-and-wealth/)**  
-   बिज़नेस बनाम पर्सनल अकाउंट, एडवांस टैक्स, और Jaunpur में रहते हुए वेल्थ बिल्डिंग।
+   3-Bucket Banking, Current vs Savings Account, Annual Compliance Calendar और वेल्थ बिल्डिंग।
+5. **[6.5 International Invoice Template, Document Vault & CA Checklist](/courses/remote-jobs-and-freelancing/module-06-payments-and-taxes/05-international-invoice-and-ca-checklist/)**  
+   Compliant Export Invoice टेम्पलेट, Drive Vault स्ट्रक्चर और सही CA चुनने के 5 सवाल।

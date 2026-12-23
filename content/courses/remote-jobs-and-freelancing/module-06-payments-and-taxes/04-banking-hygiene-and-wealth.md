@@ -1,18 +1,19 @@
 ---
 title: "6.4 Banking Hygiene & Financial Freedom Plan"
 categories: [ Career, Course ]
-tags: [BankingHygiene, WealthBuilding, EmergencyFund, FinancialFreedom]
-description: "Jaunpur शिफ्ट होने के बाद विदेशी कमाई को सही तरीके से मैनेज करने, अलग बैंक अकाउंट रखने और बिना किसी financial tension के वेल्थ बनाने का सिस्टम।"
+tags: [BankingHygiene, WealthBuilding, ComplianceCalendar, FinancialFreedom]
+description: "Jaunpur शिफ्ट होने के बाद 3-Bucket Banking System, Current Account vs Savings Account, Annual Tax/GST Calendar और वेल्थ बिल्डिंग प्लान।"
 date: 2026-12-18T18:30:00+05:30
-lastmod: 2026-12-18T18:30:00+05:30
+lastmod: 2026-12-23T22:45:00+05:30
 author: ahmad
 type: docs
 weight: 4
 ---
 
 ## 🎯 इस सबक का मक़सद (Learning Objectives)
-- अपने बिज़नेस/कॉन्ट्रैक्ट के पैसों को रोज़मर्रा के घरेलू खर्च से अलग रखना (**Banking Hygiene**)।
-- Jaunpur में रहते हुए **Zero Financial Stress** के साथ ऑटोमैटिक बचत और निवेश सिस्टम बनाना।
+- अपने बिज़नेस/कॉन्ट्रैक्ट के पैसों को रोज़मर्रा के घरेलू खर्च से अलग रखना (**3-Bucket Banking System**)।
+- **Current Account vs Savings Account** कब चुनें और **Udyam Registration (Free)** कैसे काम आता है।
+- **Annual Tax & Compliance Calendar** बनाना ताकि साल की कोई भी डेडलाइन न छूटे।
 
 ---
 
@@ -28,34 +29,53 @@ weight: 4
 [ Foreign Client (USD) ]
           │
           ▼ (Skydo / Wise)
-[ Bucket 1: Business/Current Account (All Receipts + FIRA) ]
-          ├──> 15-20% ──> [ Tax & Insurance Vault (Liquid Fund) ]
+[ Bucket 1: Business Receipt Account (All Invoices + FIRA) ]
+          ├──> 15% ──> [ Tax & Insurance Vault (Liquid Fund) ]
           ├──> Fixed Monthly "Salary" ──> [ Bucket 2: Home Expense Account ]
           └──> Remaining Surplus ──> [ Bucket 3: SIP / Index Funds / Wealth ]
 ```
 
-1. **Bucket 1 — Receipt Account:** सारे विदेशी पेमेंट्स सिर्फ इसी 1 अकाउंट में मंगाएं (अगर कमाई अच्छी है, तो एक अलग Zero-balance/Current account खोलें)। इससे CA के लिए हिसाब और GST मिलान 10 मिनट का काम हो जाता है।
-2. **Tax Vault:** हर पेमेंट आते ही उसका **15% हिस्सा** अलग Liquid Fund में डाल दें। मार्च में Advance Tax भरते वक्त कभी जेब पर बोझ नहीं पड़ेगा!
-3. **खुद को फिक्स "सैलरी" दें:** अगर किसी महीने ₹4 लाख आए और अगले महीने ₹2 लाख, तो भी अपने घरेलू अकाउंट में हर महीने तय राशि (जैसे ₹60,000) ट्रांसफर करें। इससे Jaunpur में आपका परिवार हमेशा स्थिरता महसूस करेगा।
-4. **Hometown Advantage का पूरा फायदा उठाएं:** नोएडा के ₹35,000 किराए की जगह जो पैसा बच रहा है, उसे सीधे **Index Funds / Mutual Funds SIP** में डालें।
+### 1. Business Receipt Account: Savings या Current Account?
+- **शुरुआत में (₹20 लाख से कम):** एक अलग **Zero-Balance / Dedicated Savings Account** काफी है (जिससे सिर्फ़ विदेशी पेमेंट्स आएं, ताकि रोज़मर्रा के UPI खर्च इसमें मिक्स न हों)।
+- **₹20 लाख+ और GST रजिस्ट्रेशन के बाद:** **Current Account** खुलवाना बेहतर रहता है (कई बैंक GST और फ्री **Udyam Registration** पर आराम से Zero/Low-MAB Current Account दे देते हैं)।
+- **प्रो टिप:** **[udyamregistration.gov.in](https://udyamregistration.gov.in/)** से फ्री MSME/Udyam सर्टिफिकेट 10 मिनट में बन जाता है — यह Current Account खोलने और कई सरकारी/बैंक फायदों में काम आता है।
+
+### 2. Tax Vault (15% Rule)
+हर पेमेंट आते ही उसका **15% हिस्सा** तुरंत एक अलग Liquid Mutual Fund या Auto-Sweep FD में डाल दें। मार्च में Advance Tax भरते वक्त कभी जेब पर बोझ नहीं पड़ेगा!
+
+### 3. खुद को फिक्स "सैलरी" दें + Hometown Wealth Building
+- अगर किसी महीने ₹4 लाख आए और अगले महीने ₹2 लाख, तो भी अपने घरेलू अकाउंट में हर महीने तय राशि (जैसे ₹60,000) ट्रांसफर करें।
+- नोएडा के ₹35,000 किराए की जगह जो पैसा बच रहा है, उसे सीधे **Index Funds / Mutual Funds SIP** में डालें।
+
+---
+
+## 📅 Annual Compliance Calendar (साल भर की तारीखें सेव कर लें)
+
+| महीना / तारीख | क्या काम पूरा करना है? |
+| :--- | :--- |
+| **मार्च (20–31 March)** | अगले वित्त वर्ष के लिए **GST LUT (RFD-11) Renew** करें |
+| **15 जून / 15 सितं / 15 दिसं** | (Optional लेकिन अच्छी आदत) तिमाही **Advance Tax** का थोड़ा हिस्सा जमा करें |
+| **15 मार्च (अगले साल)** | **Section 44ADA** के तहत साल का **100% Advance Tax** जमा करने की आखिरी तारीख! |
+| **31 जुलाई** | **ITR-4 / ITR-3** इनकम टैक्स रिटर्न फाइल करने की आखिरी तारीख |
+| **हर महीने / तिमाही** | **GSTR-1 (11th)** और **GSTR-3B (20th)** फाइल करें (अगर GST रजिस्टर्ड हैं) |
 
 ---
 
 ## ⚠️ आम गलतियां (Don'ts)
 - ❌ 1 अच्छे महीने की कमाई देखकर महंगी कार की बड़ी EMI बांध लेना — कॉन्ट्रैक्टिंग में हमेशा 6–12 महीने का कैश बफर और कम EMI सबसे बड़ी ताकत होती है।
-- ❌ टैक्स के पैसे को खर्च कर देना।
+- ❌ एक ही बैंक अकाउंट में विदेशी डॉलर्स और 500 छोटे-छोटे ₹20 के UPI ट्रांजेक्शन मिलाना।
 
 ---
 
 ## 📝 प्रैक्टिस एक्सरसाइज (Action Item)
-इस विषय को और गहराई से समझने के लिए हमारा **[Financial Literacy & Wealth Building Course](/courses/financial-literacy/)** भी देखें और आज ही अपने लिए 3-Bucket अकाउंट प्लान तय करें।
+इस विषय को और गहराई से समझने के लिए हमारा **[Financial Literacy & Wealth Building Course](/courses/financial-literacy/)** भी देखें और आज ही अपने लिए **3-Bucket Banking** का प्लान तय करें।
 
 ---
 
 ## 📌 अहम बातें (Quick Revision Summary)
-- कमाई और खर्च के बैंक अकाउंट अलग रखें ताकि टैक्स और ऑडिट आसान रहे।
+- कमाई (Receipt Account) और रोज़मर्रा के UPI खर्च के बैंक अकाउंट हमेशा अलग रखें।
 - हर डॉलर पेमेंट से **15% तुरंत Tax Vault** में अलग रख दें।
-- खुद को हर महीने एक **फिक्स घरेलू सैलरी** दें — यही असली मानसिक शांति है।
+- **March (LUT), 15 March (Advance Tax), और 31 July (ITR)** — ये 3 तारीखें कैलेंडर में पिन कर लें।
 
 ---
-**Navigation:** [⬅️ पिछला Lesson: 6.3](/courses/remote-jobs-and-freelancing/module-06-payments-and-taxes/03-gst-lut-export-services/) | [अगला Module: Module 7 - Do's, Don'ts, Scams & 90-Day Survival Plan ➡️](/courses/remote-jobs-and-freelancing/module-07-dos-donts-and-roadmap/)
+**Navigation:** [⬅️ पिछला Lesson: 6.3](/courses/remote-jobs-and-freelancing/module-06-payments-and-taxes/03-gst-lut-export-services/) | [अगला Lesson: 6.5 International Invoice Template & CA Hiring Checklist ➡️](/courses/remote-jobs-and-freelancing/module-06-payments-and-taxes/05-international-invoice-and-ca-checklist/)

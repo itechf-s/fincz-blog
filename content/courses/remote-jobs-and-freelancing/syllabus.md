@@ -2,7 +2,7 @@
 title: "Course Syllabus & Curriculum"
 categories: [ Career, Course ]
 tags: [RemoteWork, Freelancing, ForeignClients, Course]
-description: "Global Remote Jobs & Foreign Freelancing कोर्स का पूरा सिलेबस और 38 चैप्टर्स का इंडेक्स।"
+description: "Global Remote Jobs & Foreign Freelancing कोर्स का पूरा सिलेबस और 39 चैप्टर्स का इंडेक्स।"
 date: 2026-12-18T18:30:00+05:30
 lastmod: 2026-12-18T18:30:00+05:30
 author: ahmad
@@ -12,7 +12,7 @@ weight: 1
 
 # 📖 पूरा सिलेबस (Full Curriculum)
 
-नीचे इस कोर्स के सभी **8 मॉड्यूल्स और 38 चैप्टर्स** की पूरी लिस्ट दी गई है:
+नीचे इस कोर्स के सभी **8 मॉड्यूल्स और 39 चैप्टर्स** की पूरी लिस्ट दी गई है:
 
 ---
 
@@ -67,6 +67,7 @@ weight: 1
 - [6.2 Section 44ADA Tax Magic (50% Tax-Free Income Rule)](/courses/remote-jobs-and-freelancing/module-06-payments-and-taxes/02-section-44ada-tax-guide/)
 - [6.3 GST, LUT & Export of Services (0% GST on Foreign Clients)](/courses/remote-jobs-and-freelancing/module-06-payments-and-taxes/03-gst-lut-export-services/)
 - [6.4 Banking Hygiene & Financial Freedom Plan](/courses/remote-jobs-and-freelancing/module-06-payments-and-taxes/04-banking-hygiene-and-wealth/)
+- [6.5 International Invoice Template, Document Vault & CA Checklist](/courses/remote-jobs-and-freelancing/module-06-payments-and-taxes/05-international-invoice-and-ca-checklist/)
 
 ---
 
