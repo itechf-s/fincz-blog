@@ -25,6 +25,8 @@ weight: 50
 2. **[5.2 Discovery Calls & Technical Scoping](/courses/remote-jobs-and-freelancing/module-05-proposals-and-negotiation/02-discovery-calls-and-scoping/)**  
    क्लाइंट के साथ पहली 20-मिनट की कॉल कैसे चलाएं ताकि वह आपको "Employee" नहीं, "Trusted Partner" समझे।
 3. **[5.3 Pricing & Rate Negotiation (INR से USD/EUR)](/courses/remote-jobs-and-freelancing/module-05-proposals-and-negotiation/03-pricing-and-rate-negotiation/)**  
-   Hourly, Fixed और Monthly Retainer मॉडल, PPP trap से बचना और अपनी कीमत बेझिझक बोलना।
+   Global Rate Card, PPP trap से बचाव, और 4 रेडी-टू-यूज़ Negotiation & Rate-Raise स्क्रिप्ट्स।
 4. **[5.4 Contracts, SOW & Scope Creep Control](/courses/remote-jobs-and-freelancing/module-05-proposals-and-negotiation/04-contracts-and-scope-control/)**  
-   MSA, SOW, 30–50% एडवांस पेमेंट, और मुफ्त के अतिरिक्त काम को प्यार से रोकना।
+   1-Page SOW टेम्पलेट, 5 ज़रूरी कॉन्ट्रैक्ट क्लॉज़, 30–50% एडवांस और Scope Creep/Late Payment स्क्रिप्ट्स।
+5. **[5.5 Offer Evaluation, Contract Red Flags & First-30-Days Onboarding](/courses/remote-jobs-and-freelancing/module-05-proposals-and-negotiation/05-offer-evaluation-and-onboarding/)**  
+   ऑफर लेटर के 6 Red Flags और नए क्लाइंट के साथ पहले 30 दिनों का Onboarding Playbook।
