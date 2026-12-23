@@ -83,6 +83,13 @@ weight: 4
 
 ---
 
+## 🗣️ इंटरव्यू में अपनी "AI-Native" ताकत कैसे पिच करें? (Ready Script)
+
+जब कोई क्लाइंट पूछे *"Do you use AI tools in your workflow?"*, तो यह जवाब दें:
+> *"Yes! I use Claude Code and Cursor daily for scaffolding, edge-case unit tests, and PR self-reviews — which easily doubles my delivery speed. At the same time, I treat AI like a junior pair programmer: I own every architecture decision, read every line of diff, and never ship code I can't explain or debug myself."*
+
+---
+
 ## 📝 प्रैक्टिस एक्सरसाइज (Practice Exercise)
 
 अपनी LinkedIn Headline या Resume Summary की 2 लाइनें आज ही अपडेट करें:
