@@ -32,3 +32,5 @@ weight: 30
    Frontend/Backend के ज़रूरी टॉपिक्स, SQL query optimization, और Live Debugging / PR Review राउंड्स की पूरी तैयारी।
 6. **[3.6 Complete 60-Day Prep Roadmap, Master Resources & Cheat Sheet](/courses/remote-jobs-and-freelancing/module-03-interview-preparation/06-60-day-prep-roadmap-and-resources/)**  
    नौकरी के साथ 8-हफ्ते का स्टडी प्लान, सभी फ्री रिसोर्सेस की लिस्ट, 24-Hour Checklist और Mistake Tracker।
+7. **[3.7 No-LeetCode & 40+ Senior Engineer Playbook](/courses/remote-jobs-and-freelancing/module-03-interview-preparation/07-no-leetcode-and-40-plus-playbook/)**  
+   अगर इंटरव्यू क्लियर न हों या 40+ उम्र में इतना सिलेबस रटना मुश्किल हो, तो बिना LeetCode के काम पाने के 5 असली रास्ते।

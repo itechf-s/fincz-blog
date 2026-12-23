@@ -2,7 +2,7 @@
 title: "Course Syllabus & Curriculum"
 categories: [ Career, Course ]
 tags: [RemoteWork, Freelancing, ForeignClients, Course]
-description: "Global Remote Jobs & Foreign Freelancing कोर्स का पूरा सिलेबस और 39 चैप्टर्स का इंडेक्स।"
+description: "Global Remote Jobs & Foreign Freelancing कोर्स का पूरा सिलेबस और 40 चैप्टर्स का इंडेक्स।"
 date: 2026-12-18T18:30:00+05:30
 lastmod: 2026-12-18T18:30:00+05:30
 author: ahmad
@@ -12,7 +12,7 @@ weight: 1
 
 # 📖 पूरा सिलेबस (Full Curriculum)
 
-नीचे इस कोर्स के सभी **8 मॉड्यूल्स और 39 चैप्टर्स** की पूरी लिस्ट दी गई है:
+नीचे इस कोर्स के सभी **8 मॉड्यूल्स और 40 चैप्टर्स** की पूरी लिस्ट दी गई है:
 
 ---
 
@@ -41,6 +41,7 @@ weight: 1
 - [3.4 Mock Interviews & Behavioral Rounds (US/EU Cultural Fit)](/courses/remote-jobs-and-freelancing/module-03-interview-preparation/04-mock-interviews-and-behavioral/)
 - [3.5 Tech-Stack, Database & Debugging Rounds](/courses/remote-jobs-and-freelancing/module-03-interview-preparation/05-tech-stack-and-domain-prep/)
 - [3.6 Complete 60-Day Prep Roadmap, Master Resources & Cheat Sheet](/courses/remote-jobs-and-freelancing/module-03-interview-preparation/06-60-day-prep-roadmap-and-resources/)
+- [3.7 No-LeetCode & 40+ Senior Engineer Playbook (अगर Interview Clear न हो तो?)](/courses/remote-jobs-and-freelancing/module-03-interview-preparation/07-no-leetcode-and-40-plus-playbook/)
 
 ---
 

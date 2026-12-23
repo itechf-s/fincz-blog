@@ -102,4 +102,4 @@ Best,
 - तैयारी 100% परफेक्ट होने का इंतज़ार न करें — Week 5–6 से ही अप्लाई करना और मॉक देना शुरू कर दें!
 
 ---
-**Navigation:** [⬅️ पिछला Lesson: 3.5](/courses/remote-jobs-and-freelancing/module-03-interview-preparation/05-tech-stack-and-domain-prep/) | [अगला Module: Module 4 - Top Platforms & Job Hunt Strategy ➡️](/courses/remote-jobs-and-freelancing/module-04-platforms-and-outreach/)
+**Navigation:** [⬅️ पिछला Lesson: 3.5](/courses/remote-jobs-and-freelancing/module-03-interview-preparation/05-tech-stack-and-domain-prep/) | [अगला Lesson: 3.7 No-LeetCode & 40+ Senior Engineer Playbook ➡️](/courses/remote-jobs-and-freelancing/module-03-interview-preparation/07-no-leetcode-and-40-plus-playbook/)
