@@ -25,6 +25,8 @@ weight: 20
 2. **[2.2 LinkedIn Profile Optimization](/courses/remote-jobs-and-freelancing/module-02-profile-and-positioning/02-linkedin-optimization/)**  
    Foreign recruiters के सर्च रिज़ल्ट में ऊपर आने की सेटिंग्स और हेडलाइंस।
 3. **[2.3 GitHub, Portfolio & Proof of Work](/courses/remote-jobs-and-freelancing/module-02-profile-and-positioning/03-github-and-proof-of-work/)**  
-   ऐसे प्रोजेक्ट्स और README लिखना जो इंटरव्यू से पहले ही क्लाइंट को आपका फैन बना दें।
+   ऐसे प्रोजेक्ट्स, Production README, Open Source PRs और Loom डेमो जो क्लाइंट को आपका फैन बना दें।
 4. **[2.4 Async Communication & Personal Branding](/courses/remote-jobs-and-freelancing/module-02-profile-and-positioning/04-async-communication-and-branding/)**  
-   Loom वीडियो, क्रिस्प ईमेल/Slack लेखन और बिना बार-बार मीटिंग किए भरोसा जीतना।
+   BLUF टेम्पलेट्स, Loom वीडियो स्क्रिप्ट, क्रिस्प ईमेल/Slack लेखन और बिना बार-बार मीटिंग किए भरोसा जीतना।
+5. **[2.5 30-Day Profile Overhaul Plan & Pre-Apply Audit Checklist](/courses/remote-jobs-and-freelancing/module-02-profile-and-positioning/05-30-day-profile-overhaul-checklist/)**  
+   अप्लाई करने से पहले 4-हफ्ते का एक्शन प्लान, 20-Point Self-Audit और 5 Silent Killers से बचाव।
