@@ -2,7 +2,7 @@
 title: "Course Syllabus & Curriculum"
 categories: [ Career, Course ]
 tags: [RemoteWork, Freelancing, ForeignClients, Course]
-description: "Global Remote Jobs & Foreign Freelancing कोर्स का पूरा सिलेबस और 35 चैप्टर्स का इंडेक्स।"
+description: "Global Remote Jobs & Foreign Freelancing कोर्स का पूरा सिलेबस और 36 चैप्टर्स का इंडेक्स।"
 date: 2026-12-18T18:30:00+05:30
 lastmod: 2026-12-18T18:30:00+05:30
 author: ahmad
@@ -12,7 +12,7 @@ weight: 1
 
 # 📖 पूरा सिलेबस (Full Curriculum)
 
-नीचे इस कोर्स के सभी **8 मॉड्यूल्स और 35 चैप्टर्स** की पूरी लिस्ट दी गई है:
+नीचे इस कोर्स के सभी **8 मॉड्यूल्स और 36 चैप्टर्स** की पूरी लिस्ट दी गई है:
 
 ---
 
@@ -21,6 +21,7 @@ weight: 1
 - [1.2 Financial Safety Net & Exit Strategy (Infosys से Safe Exit)](/courses/remote-jobs-and-freelancing/module-01-transition-blueprint/02-financial-safety-and-exit-strategy/)
 - [1.3 Jaunpur WFH Infrastructure Setup (Internet, Power & Gear)](/courses/remote-jobs-and-freelancing/module-01-transition-blueprint/03-hometown-wfh-infrastructure/)
 - [1.4 Remote Full-Time Job vs Freelancing vs Contracting](/courses/remote-jobs-and-freelancing/module-01-transition-blueprint/04-remote-job-vs-freelancing/)
+- [1.5 Transition Readiness Scorecard & Parallel Prep Routine](/courses/remote-jobs-and-freelancing/module-01-transition-blueprint/05-transition-readiness-scorecard/)
 
 ---
 

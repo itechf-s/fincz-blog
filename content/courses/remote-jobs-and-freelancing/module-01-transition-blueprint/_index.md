@@ -25,6 +25,8 @@ weight: 10
 2. **[1.2 Financial Safety Net & Exit Strategy](/courses/remote-jobs-and-freelancing/module-01-transition-blueprint/02-financial-safety-and-exit-strategy/)**  
    Emergency fund, Infosys notice period, moonlighting risks और health insurance की तैयारी।
 3. **[1.3 Jaunpur WFH Infrastructure Setup](/courses/remote-jobs-and-freelancing/module-01-transition-blueprint/03-hometown-wfh-infrastructure/)**  
-   Tier-2/3 शहर में बिना रुकावट काम करने के लिए Dual ISP, Inverter/UPS और video call setup।
+   Tier-2/3 शहर में बिना रुकावट काम करने के लिए Dual ISP, Inverter/Mini UPS, बजट गाइड और फैमिली बाउंड्रीज़।
 4. **[1.4 Remote Full-Time Job vs Freelancing vs Contracting](/courses/remote-jobs-and-freelancing/module-01-transition-blueprint/04-remote-job-vs-freelancing/)**  
-   आपके लिए कौन-सा रास्ता सबसे बेहतर और सुरक्षित है?
+   EOR Payroll vs Direct B2B Contracting ($4k/mo टैक्स गणित के साथ) और सही मॉडल चुनना।
+5. **[1.5 Transition Readiness Scorecard & Parallel Prep Routine](/courses/remote-jobs-and-freelancing/module-01-transition-blueprint/05-transition-readiness-scorecard/)**  
+   9-से-6 नौकरी के साथ सुबह 75-मिनट रूटीन, 15-Point Green-Light Scorecard और Day-1 से First USD Invoice टाइमलाइन।
