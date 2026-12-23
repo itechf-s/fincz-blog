@@ -7,6 +7,7 @@ date: 2026-12-18T18:30:00+05:30
 lastmod: 2026-12-18T18:30:00+05:30
 author: ahmad
 type: docs
+weight: 10
 ---
 
 # 🧭 Module 1: Mindset, Reality Check & Transition Blueprint

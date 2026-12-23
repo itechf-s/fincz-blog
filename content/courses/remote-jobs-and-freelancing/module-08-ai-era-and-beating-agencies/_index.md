@@ -7,6 +7,7 @@ date: 2026-12-19T13:45:00+05:30
 lastmod: 2026-12-19T13:45:00+05:30
 author: ahmad
 type: docs
+weight: 80
 ---
 
 # 🤖 Module 8: AI Era Reality & Why Companies Hire Solo Devs Over Infosys/TCS

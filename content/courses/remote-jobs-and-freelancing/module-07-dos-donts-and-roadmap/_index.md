@@ -7,6 +7,7 @@ date: 2026-12-18T18:30:00+05:30
 lastmod: 2026-12-18T18:30:00+05:30
 author: ahmad
 type: docs
+weight: 70
 ---
 
 # 🛡️ Module 7: Do's, Don'ts, Scams & Long-Term Remote Survival

@@ -7,6 +7,7 @@ date: 2026-12-18T18:30:00+05:30
 lastmod: 2026-12-18T18:30:00+05:30
 author: ahmad
 type: docs
+weight: 40
 ---
 
 # 🌐 Module 4: Top Platforms & Job Hunt Strategy

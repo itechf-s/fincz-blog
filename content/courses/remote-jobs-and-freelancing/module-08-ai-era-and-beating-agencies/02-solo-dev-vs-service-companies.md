@@ -7,6 +7,7 @@ date: 2026-12-19T13:45:00+05:30
 lastmod: 2026-12-19T13:45:00+05:30
 author: ahmad
 type: docs
+weight: 2
 ---
 
 ## 🎯 इस सबक का मक़सद (Learning Objectives)

@@ -19,7 +19,7 @@
     {{- $courseSlug = index $parts 1 -}}
     {{- with site.GetPage (printf "/courses/%s" $courseSlug) -}}
       {{- $courseTitle = .Title -}}
-      {{- range .RegularPagesRecursive.ByWeight -}}
+      {{- range .RegularPages.ByWeight -}}
         {{- $base := "" -}}
         {{- with .File -}}{{- $base = .ContentBaseName -}}{{- end -}}
         {{- if and (ne $base "syllabus") (not (strings.HasSuffix $base "-plan")) -}}
@@ -27,6 +27,19 @@
           {{- if eq $firstLessonUrl "" -}}
             {{- $firstLessonUrl = .RelPermalink -}}
             {{- $firstLessonTitle = .Title -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- range .Sections.ByWeight -}}
+        {{- range .RegularPagesRecursive.ByWeight -}}
+          {{- $base := "" -}}
+          {{- with .File -}}{{- $base = .ContentBaseName -}}{{- end -}}
+          {{- if and (ne $base "syllabus") (not (strings.HasSuffix $base "-plan")) -}}
+            {{- $totalLessons = add $totalLessons 1 -}}
+            {{- if eq $firstLessonUrl "" -}}
+              {{- $firstLessonUrl = .RelPermalink -}}
+              {{- $firstLessonTitle = .Title -}}
+            {{- end -}}
           {{- end -}}
         {{- end -}}
       {{- end -}}
